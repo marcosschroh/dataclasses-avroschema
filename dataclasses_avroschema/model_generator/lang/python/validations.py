@@ -126,6 +126,29 @@ def escape_string(value: typing.Any) -> str:
     return json.dumps(str(value), ensure_ascii=False)[1:-1]
 
 
+_BYTES_ESCAPES = {
+    0x5C: "\\\\",
+    0x22: '\\"',
+    0x0A: "\\n",
+    0x0D: "\\r",
+    0x09: "\\t",
+}
+
+
+def escape_bytes(value: typing.Any) -> str:
+    """
+    Escape a schema supplied bytes or fixed default so it can be placed inside the
+    double quotes of a generated Python bytes literal.
+
+    Per the Avro specification, defaults for bytes and fixed fields are JSON strings
+    whose Unicode code points U+0000..U+00FF map 1:1 to byte values 0x00..0xFF.
+    Python bytes literals only allow ASCII characters and do not interpret `\\uXXXX`
+    escapes, so non-printable and non-ASCII bytes are emitted as `\\xHH`.
+    """
+    raw = str(value).encode("latin-1")
+    return "".join(_BYTES_ESCAPES.get(byte, chr(byte) if 0x20 <= byte <= 0x7E else f"\\x{byte:02x}") for byte in raw)
+
+
 def escape_docstring(value: str) -> str:
     """
     Escape a schema supplied value so it can be placed inside a generated docstring.
