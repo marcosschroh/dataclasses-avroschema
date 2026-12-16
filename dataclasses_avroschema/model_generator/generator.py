@@ -157,6 +157,13 @@ class ModelGenerator:
         # This needs to be properly implemented and has to be a parameter in the `render`
         model_generator.include_original_schema = include_original_schema
 
+        if named_schemas is None:
+            # nothing can refer back to an earlier call, so start a new module
+            model_generator.imports.clear()
+            model_generator.extras.clear()
+            model_generator.classes_representation.clear()
+            model_generator.type_hint_clashes.clear()
+
         return model_generator.render(schemas=schemas)
 
     @classmethod

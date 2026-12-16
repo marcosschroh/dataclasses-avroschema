@@ -1,3 +1,15 @@
+## 0.71.7 (2026-12-16)
+
+### Fix
+
+- python3.14t classifier removed [skip ci] (#1000)
+
+## 0.71.6 (2026-12-16)
+
+### Fix
+
+- do not keep earlier classes when a ModelGenerator is reused (#998)
+
 ## 0.71.5 (2026-11-27)
 
 ### Fix
