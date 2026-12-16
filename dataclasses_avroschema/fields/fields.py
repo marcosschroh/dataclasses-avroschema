@@ -825,12 +825,8 @@ class LocalDateTimeField(ImmutableField):
         We remove the timezone information because this logical type represents a timestamp in a local timezone,
         regardless of what specific time zone is considered local.
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(milliseconds=1)
 
     def fake(self) -> datetime.datetime:
         return fake.date_time()
@@ -857,12 +853,8 @@ class LocalDateTimeMicroField(ImmutableField):
         We remove the timezone information because this logical type represents a timestamp in a local timezone,
         regardless of what specific time zone is considered local.
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(microseconds=1)
 
     def fake(self) -> datetime.datetime:
         datetime_object: datetime.datetime = fake.date_time()
