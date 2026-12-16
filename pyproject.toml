@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "dataclasses-avroschema"
-version = "0.71.5"
+version = "0.71.6"
 description = "Generate Avro Schemas from Python classes. Serialize/Deserialize python instances with avro schemas"
 authors = ["Marcos Schroh <schrohm@gmail.com>"]
 license = "MIT"
@@ -15,7 +15,6 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.14t",
     "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development",
@@ -36,7 +35,7 @@ inflection = "^0.5.1"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.8.0"
-ruff = ">=0.5.0,<0.15"
+ruff = ">=0.5.0,<0.18"
 pytest = ">=7,<10"
 pytest-cov = ">=4,<8"
 time-machine = ">=2,<4"
@@ -117,7 +116,7 @@ unfixable = []
 "tests/model_generator/test_model_generator.py" = ["E501"]
 
 [tool.commitizen]
-version = "0.71.5"
+version = "0.71.6"
 tag_format = "$version"
 version_files = [
     "pyproject.toml:version",
