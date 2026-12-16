@@ -1,3 +1,9 @@
+## 0.71.8 (2026-12-16)
+
+### Fix
+
+- improve timestamp default precision for timestamp types (#999)
+
 ## 0.71.7 (2026-12-16)
 
 ### Fix
