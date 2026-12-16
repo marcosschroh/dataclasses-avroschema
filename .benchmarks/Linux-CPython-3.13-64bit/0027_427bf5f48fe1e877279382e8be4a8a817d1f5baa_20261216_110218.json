@@ -1,0 +1,3358 @@
+{
+    "machine_info": {
+        "node": "runnervm5g69j",
+        "processor": "",
+        "machine": "x86_64",
+        "python_compiler": "GCC 15.2.0",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.13.18",
+        "python_version": "3.13.18",
+        "python_build": [
+            "main",
+            "Oct 26 2026 14:19:33"
+        ],
+        "release": "7.0.0-1020-azure",
+        "system": "Linux",
+        "cpu": {
+            "python_version": "3.13.18.final.0 (64 bit)",
+            "cpuinfo_version": [
+                9,
+                0,
+                0
+            ],
+            "cpuinfo_version_string": "9.0.0",
+            "arch": "X86_64",
+            "bits": 64,
+            "count": 4,
+            "arch_string_raw": "x86_64",
+            "vendor_id_raw": "GenuineIntel",
+            "brand_raw": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "hz_advertised_friendly": "3.0999 GHz",
+            "hz_actual_friendly": "3.0999 GHz",
+            "hz_advertised": [
+                3099874000,
+                0
+            ],
+            "hz_actual": [
+                3099874000,
+                0
+            ],
+            "stepping": 2,
+            "model": 207,
+            "family": 6,
+            "flags": [
+                "3dnowprefetch",
+                "abm",
+                "adx",
+                "aes",
+                "aperfmperf",
+                "apic",
+                "arch_capabilities",
+                "avx",
+                "avx2",
+                "avx512_bitalg",
+                "avx512_vbmi2",
+                "avx512_vnni",
+                "avx512_vpopcntdq",
+                "avx512bitalg",
+                "avx512bw",
+                "avx512cd",
+                "avx512dq",
+                "avx512f",
+                "avx512ifma",
+                "avx512vbmi",
+                "avx512vbmi2",
+                "avx512vl",
+                "avx512vnni",
+                "avx512vpopcntdq",
+                "bmi1",
+                "bmi2",
+                "clflush",
+                "clflushopt",
+                "clwb",
+                "cmov",
+                "constant_tsc",
+                "cpuid",
+                "cx16",
+                "cx8",
+                "de",
+                "ept",
+                "erms",
+                "f16c",
+                "fma",
+                "fpu",
+                "fsgsbase",
+                "fsrm",
+                "fxsr",
+                "gfni",
+                "hle",
+                "ht",
+                "hypervisor",
+                "invpcid",
+                "la57",
+                "lahf_lm",
+                "lm",
+                "mca",
+                "mce",
+                "mmx",
+                "movbe",
+                "msr",
+                "mtrr",
+                "nonstop_tsc",
+                "nopl",
+                "nx",
+                "osxsave",
+                "pae",
+                "pat",
+                "pcid",
+                "pclmulqdq",
+                "pdpe1gb",
+                "pge",
+                "pni",
+                "popcnt",
+                "pse",
+                "pse36",
+                "rdpid",
+                "rdrand",
+                "rdrnd",
+                "rdseed",
+                "rdtscp",
+                "rep_good",
+                "rtm",
+                "sep",
+                "sha",
+                "sha_ni",
+                "smap",
+                "smep",
+                "ss",
+                "sse",
+                "sse2",
+                "sse4_1",
+                "sse4_2",
+                "ssse3",
+                "syscall",
+                "tpr_shadow",
+                "tsc",
+                "tsc_adjust",
+                "tsc_deadline_timer",
+                "tsc_known_freq",
+                "tsc_reliable",
+                "tscdeadline",
+                "umip",
+                "vaes",
+                "vme",
+                "vmx",
+                "vnmi",
+                "vpclmulqdq",
+                "vpid",
+                "x2apic",
+                "xgetbv1",
+                "xsave",
+                "xsavec",
+                "xsaveopt",
+                "xsaves",
+                "xtopology"
+            ],
+            "l3_cache_size": 272629760,
+            "l2_cache_size": 4194304,
+            "l1_data_cache_size": 98304,
+            "l1_instruction_cache_size": 65536,
+            "l2_cache_line_size": 2048,
+            "l2_cache_associativity": 7
+        }
+    },
+    "commit_info": {
+        "id": "427bf5f48fe1e877279382e8be4a8a817d1f5baa",
+        "time": "2026-12-16T11:01:47Z",
+        "author_time": "2026-12-16T11:01:47Z",
+        "dirty": false,
+        "project": "dataclasses-avroschema",
+        "branch": "master"
+    },
+    "benchmarks": [
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_dataclass]",
+            "params": {
+                "fixture_name": "user_dataclass"
+            },
+            "param": "user_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.4855999995263574e-05,
+                "max": 0.00018545799999714063,
+                "mean": 5.049050934583724e-05,
+                "stddev": 4.933886672462406e-06,
+                "rounds": 3638,
+                "median": 4.939249999935669e-05,
+                "iqr": 2.7009999996607803e-06,
+                "q1": 4.825999999980013e-05,
+                "q3": 5.096099999946091e-05,
+                "iqr_outliers": 339,
+                "stddev_outliers": 322,
+                "outliers": "322;339",
+                "ld15iqr": 4.4855999995263574e-05,
+                "hd15iqr": 5.501800000473622e-05,
+                "ops": 19805.702357852057,
+                "total": 0.1836844730001559,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_dataclass_with_doc]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_dataclass_with_doc]",
+            "params": {
+                "fixture_name": "user_dataclass_with_doc"
+            },
+            "param": "user_dataclass_with_doc",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 9.74120000023504e-05,
+                "max": 0.0002082840000028341,
+                "mean": 0.00010638508794149986,
+                "stddev": 8.03644717081337e-06,
+                "rounds": 4105,
+                "median": 0.00010392099999734228,
+                "iqr": 4.3150000070824035e-06,
+                "q1": 0.00010277799999691695,
+                "q3": 0.00010709300000399935,
+                "iqr_outliers": 475,
+                "stddev_outliers": 435,
+                "outliers": "435;475",
+                "ld15iqr": 9.74120000023504e-05,
+                "hd15iqr": 0.00011356800000328349,
+                "ops": 9399.813633184101,
+                "total": 0.4367107859998569,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_dataclass_with_field_metadata]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_dataclass_with_field_metadata]",
+            "params": {
+                "fixture_name": "user_dataclass_with_field_metadata"
+            },
+            "param": "user_dataclass_with_field_metadata",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.8945999999716605e-05,
+                "max": 0.00010873500000485592,
+                "mean": 5.500718047110921e-05,
+                "stddev": 4.8076737765830385e-06,
+                "rounds": 7896,
+                "median": 5.3807499998725916e-05,
+                "iqr": 2.727500003629757e-06,
+                "q1": 5.267999999603035e-05,
+                "q3": 5.5407499999660104e-05,
+                "iqr_outliers": 736,
+                "stddev_outliers": 781,
+                "outliers": "781;736",
+                "ld15iqr": 4.8945999999716605e-05,
+                "hd15iqr": 5.9501999999156396e-05,
+                "ops": 18179.44478221745,
+                "total": 0.4343366969998783,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_v2_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_v2_dataclass]",
+            "params": {
+                "fixture_name": "user_v2_dataclass"
+            },
+            "param": "user_v2_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.984600000237151e-05,
+                "max": 0.000311956000004443,
+                "mean": 7.693575923484391e-05,
+                "stddev": 6.88288048971095e-06,
+                "rounds": 6064,
+                "median": 7.539849999815829e-05,
+                "iqr": 3.3415000046943533e-06,
+                "q1": 7.39309999957527e-05,
+                "q3": 7.727250000044705e-05,
+                "iqr_outliers": 615,
+                "stddev_outliers": 540,
+                "outliers": "540;615",
+                "ld15iqr": 6.984600000237151e-05,
+                "hd15iqr": 8.229899999889767e-05,
+                "ops": 12997.857042620875,
+                "total": 0.4665384440000935,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_extra_avro_atributes_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_extra_avro_atributes_dataclass]",
+            "params": {
+                "fixture_name": "user_extra_avro_atributes_dataclass"
+            },
+            "param": "user_extra_avro_atributes_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.822499999969978e-05,
+                "max": 0.0001350380000033624,
+                "mean": 7.545503781966423e-05,
+                "stddev": 5.9203281852860955e-06,
+                "rounds": 7430,
+                "median": 7.393449999781865e-05,
+                "iqr": 2.949999995394137e-06,
+                "q1": 7.275400000139598e-05,
+                "q3": 7.570399999679012e-05,
+                "iqr_outliers": 784,
+                "stddev_outliers": 723,
+                "outliers": "723;784",
+                "ld15iqr": 6.876700000191249e-05,
+                "hd15iqr": 8.01300000006222e-05,
+                "ops": 13252.925568601218,
+                "total": 0.5606309310001052,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_dataclass"
+            },
+            "param": "user_advance_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002456239999943932,
+                "max": 0.00037850799999716855,
+                "mean": 0.0002667773079017538,
+                "stddev": 1.6797604811655692e-05,
+                "rounds": 367,
+                "median": 0.00026281600000288563,
+                "iqr": 1.353600000264521e-05,
+                "q1": 0.0002578339999992352,
+                "q3": 0.0002713700000018804,
+                "iqr_outliers": 18,
+                "stddev_outliers": 48,
+                "outliers": "48;18",
+                "ld15iqr": 0.0002456239999943932,
+                "hd15iqr": 0.00029380600000195045,
+                "ops": 3748.444752910808,
+                "total": 0.09790727199994365,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_enum"
+            },
+            "param": "user_advance_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00031051600000608914,
+                "max": 0.0006247059999964222,
+                "mean": 0.0003523881400297637,
+                "stddev": 4.9576776694761154e-05,
+                "rounds": 2021,
+                "median": 0.0003365609999974595,
+                "iqr": 2.624674999829324e-05,
+                "q1": 0.0003270502500001271,
+                "q3": 0.00035329699999842035,
+                "iqr_outliers": 219,
+                "stddev_outliers": 195,
+                "outliers": "195;219",
+                "ld15iqr": 0.00031051600000608914,
+                "hd15iqr": 0.0003931920000042055,
+                "ops": 2837.7799545567486,
+                "total": 0.7121764310001524,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_dataclass_with_union_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_dataclass_with_union_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum"
+            },
+            "param": "user_advance_dataclass_with_union_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00031451899999979105,
+                "max": 0.0006483619999997359,
+                "mean": 0.00037456606946525403,
+                "stddev": 6.395559428423568e-05,
+                "rounds": 2001,
+                "median": 0.00034592499999774873,
+                "iqr": 4.996200000029205e-05,
+                "q1": 0.0003339777499977714,
+                "q3": 0.00038393974999806346,
+                "iqr_outliers": 279,
+                "stddev_outliers": 326,
+                "outliers": "326;279",
+                "ld15iqr": 0.00031451899999979105,
+                "hd15iqr": 0.00045939400000349906,
+                "ops": 2669.755969694856,
+                "total": 0.7495067049999733,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_dataclass_with_union_enum_with_annotated]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_dataclass_with_union_enum_with_annotated]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum_with_annotated"
+            },
+            "param": "user_advance_dataclass_with_union_enum_with_annotated",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00032215699999937897,
+                "max": 0.0006442320000061841,
+                "mean": 0.0003577869223057151,
+                "stddev": 2.6070094424176766e-05,
+                "rounds": 1995,
+                "median": 0.00035179500000026565,
+                "iqr": 1.8930499997793504e-05,
+                "q1": 0.00034354774999911797,
+                "q3": 0.00036247824999691147,
+                "iqr_outliers": 138,
+                "stddev_outliers": 224,
+                "outliers": "224;138",
+                "ld15iqr": 0.00032215699999937897,
+                "hd15iqr": 0.00039118899999834866,
+                "ops": 2794.9596188581163,
+                "total": 0.7137849099999016,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_dataclass_with_sub_record_and_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_dataclass_with_sub_record_and_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_sub_record_and_enum"
+            },
+            "param": "user_advance_dataclass_with_sub_record_and_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00022092999999756557,
+                "max": 0.0006905179999989741,
+                "mean": 0.0002452488991260179,
+                "stddev": 1.641182096458789e-05,
+                "rounds": 2746,
+                "median": 0.00024255150000129788,
+                "iqr": 1.5322000002981895e-05,
+                "q1": 0.00023584999999570755,
+                "q3": 0.00025117199999868944,
+                "iqr_outliers": 91,
+                "stddev_outliers": 376,
+                "outliers": "376;91",
+                "ld15iqr": 0.00022092999999756557,
+                "hd15iqr": 0.00027444399999865254,
+                "ops": 4077.490270348424,
+                "total": 0.6734534770000451,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_with_defaults_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_with_defaults_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass"
+            },
+            "param": "user_advance_with_defaults_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00022502800000268053,
+                "max": 0.00039624199999366283,
+                "mean": 0.00024417356520132637,
+                "stddev": 1.2236330790929951e-05,
+                "rounds": 2707,
+                "median": 0.00024131500000379447,
+                "iqr": 1.1087249996322157e-05,
+                "q1": 0.0002375760000035143,
+                "q3": 0.00024866324999983647,
+                "iqr_outliers": 111,
+                "stddev_outliers": 400,
+                "outliers": "400;111",
+                "ld15iqr": 0.00022502800000268053,
+                "hd15iqr": 0.00026536099999674434,
+                "ops": 4095.447429681745,
+                "total": 0.6609778409999905,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_rendering",
+            "name": "test_render_avro_schema[user_advance_with_defaults_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema[user_advance_with_defaults_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass_with_enum"
+            },
+            "param": "user_advance_with_defaults_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00028622800000022153,
+                "max": 0.0005679510000007326,
+                "mean": 0.0003068968693556073,
+                "stddev": 1.614497122188901e-05,
+                "rounds": 2281,
+                "median": 0.00030347399999897107,
+                "iqr": 1.384799999826214e-05,
+                "q1": 0.0002988525000002795,
+                "q3": 0.00031270049999854166,
+                "iqr_outliers": 82,
+                "stddev_outliers": 282,
+                "outliers": "282;82",
+                "ld15iqr": 0.00028622800000022153,
+                "hd15iqr": 0.000334001999995337,
+                "ops": 3258.423593892321,
+                "total": 0.7000317590001401,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_dataclass]",
+            "params": {
+                "fixture_name": "user_dataclass"
+            },
+            "param": "user_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.9512000000740954e-05,
+                "max": 0.00010369499999995924,
+                "mean": 4.402912160549681e-05,
+                "stddev": 3.899279464457867e-06,
+                "rounds": 8396,
+                "median": 4.302550000190308e-05,
+                "iqr": 1.9705000013914287e-06,
+                "q1": 4.221900000089818e-05,
+                "q3": 4.4189500002289606e-05,
+                "iqr_outliers": 834,
+                "stddev_outliers": 760,
+                "outliers": "760;834",
+                "ld15iqr": 3.9512000000740954e-05,
+                "hd15iqr": 4.715699999735534e-05,
+                "ops": 22712.240524806544,
+                "total": 0.36966850499975124,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_dataclass_with_doc]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_dataclass_with_doc]",
+            "params": {
+                "fixture_name": "user_dataclass_with_doc"
+            },
+            "param": "user_dataclass_with_doc",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.976299999829962e-05,
+                "max": 0.001021557000001394,
+                "mean": 9.90047700945397e-05,
+                "stddev": 1.4548616039377383e-05,
+                "rounds": 5076,
+                "median": 9.70600000016475e-05,
+                "iqr": 2.9925000006869595e-06,
+                "q1": 9.598649999986719e-05,
+                "q3": 9.897900000055415e-05,
+                "iqr_outliers": 647,
+                "stddev_outliers": 128,
+                "outliers": "128;647",
+                "ld15iqr": 9.153199999900608e-05,
+                "hd15iqr": 0.00010347399999943718,
+                "ops": 10100.523429781208,
+                "total": 0.5025482129998835,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_dataclass_with_field_metadata]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_dataclass_with_field_metadata]",
+            "params": {
+                "fixture_name": "user_dataclass_with_field_metadata"
+            },
+            "param": "user_dataclass_with_field_metadata",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.234600000074806e-05,
+                "max": 0.0006077880000034952,
+                "mean": 4.760966656220855e-05,
+                "stddev": 8.856874123495248e-06,
+                "rounds": 9573,
+                "median": 4.6169000000872984e-05,
+                "iqr": 2.1590000045534907e-06,
+                "q1": 4.532599999862441e-05,
+                "q3": 4.74850000031779e-05,
+                "iqr_outliers": 1064,
+                "stddev_outliers": 475,
+                "outliers": "475;1064",
+                "ld15iqr": 4.234600000074806e-05,
+                "hd15iqr": 5.0727000001415945e-05,
+                "ops": 21004.13786123377,
+                "total": 0.45576733800002245,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_v2_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_v2_dataclass]",
+            "params": {
+                "fixture_name": "user_v2_dataclass"
+            },
+            "param": "user_v2_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.446799999793029e-05,
+                "max": 0.00015851300000235824,
+                "mean": 7.25405751072619e-05,
+                "stddev": 9.787805720973525e-06,
+                "rounds": 5592,
+                "median": 6.946649999761689e-05,
+                "iqr": 3.1634999970719946e-06,
+                "q1": 6.829149999987294e-05,
+                "q3": 7.145499999694493e-05,
+                "iqr_outliers": 775,
+                "stddev_outliers": 543,
+                "outliers": "543;775",
+                "ld15iqr": 6.446799999793029e-05,
+                "hd15iqr": 7.622200000412249e-05,
+                "ops": 13785.388363979098,
+                "total": 0.4056468959998085,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_extra_avro_atributes_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_extra_avro_atributes_dataclass]",
+            "params": {
+                "fixture_name": "user_extra_avro_atributes_dataclass"
+            },
+            "param": "user_extra_avro_atributes_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.262000000134549e-05,
+                "max": 0.00012612799999800473,
+                "mean": 6.903700185656035e-05,
+                "stddev": 5.208039763691816e-06,
+                "rounds": 7541,
+                "median": 6.765000000541477e-05,
+                "iqr": 2.1459999999251522e-06,
+                "q1": 6.67300000003479e-05,
+                "q3": 6.887600000027305e-05,
+                "iqr_outliers": 902,
+                "stddev_outliers": 723,
+                "outliers": "723;902",
+                "ld15iqr": 6.356299999765724e-05,
+                "hd15iqr": 7.209900000049174e-05,
+                "ops": 14484.985922154054,
+                "total": 0.5206080310003216,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_dataclass"
+            },
+            "param": "user_advance_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002352240000007555,
+                "max": 0.0007599429999984864,
+                "mean": 0.0002520347410134399,
+                "stddev": 1.5974584648440666e-05,
+                "rounds": 2309,
+                "median": 0.00024909400000439064,
+                "iqr": 1.0286750001142764e-05,
+                "q1": 0.0002459862500003851,
+                "q3": 0.00025627300000152786,
+                "iqr_outliers": 87,
+                "stddev_outliers": 120,
+                "outliers": "120;87",
+                "ld15iqr": 0.0002352240000007555,
+                "hd15iqr": 0.000271718999997006,
+                "ops": 3967.706975550146,
+                "total": 0.5819482170000327,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_enum"
+            },
+            "param": "user_advance_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002932379999975865,
+                "max": 0.0005423639999975194,
+                "mean": 0.0003137735400540095,
+                "stddev": 1.4150441214527446e-05,
+                "rounds": 2222,
+                "median": 0.0003102600000026712,
+                "iqr": 1.3208999995129034e-05,
+                "q1": 0.000306838000000198,
+                "q3": 0.00032004699999532704,
+                "iqr_outliers": 64,
+                "stddev_outliers": 356,
+                "outliers": "356;64",
+                "ld15iqr": 0.0002932379999975865,
+                "hd15iqr": 0.0003400940000020114,
+                "ops": 3187.0118806954565,
+                "total": 0.6972048060000091,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_dataclass_with_union_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_dataclass_with_union_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum"
+            },
+            "param": "user_advance_dataclass_with_union_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002971509999980526,
+                "max": 0.0006188469999983681,
+                "mean": 0.0003174494348434943,
+                "stddev": 1.7242175874455274e-05,
+                "rounds": 2141,
+                "median": 0.00031350500000115744,
+                "iqr": 1.3656249999272063e-05,
+                "q1": 0.0003096234999997449,
+                "q3": 0.000323279749999017,
+                "iqr_outliers": 89,
+                "stddev_outliers": 250,
+                "outliers": "250;89",
+                "ld15iqr": 0.0002971509999980526,
+                "hd15iqr": 0.00034383799999915254,
+                "ops": 3150.10798646723,
+                "total": 0.6796592399999213,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_dataclass_with_union_enum_with_annotated]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_dataclass_with_union_enum_with_annotated]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum_with_annotated"
+            },
+            "param": "user_advance_dataclass_with_union_enum_with_annotated",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00030834999999740376,
+                "max": 0.0005930029999987596,
+                "mean": 0.00032913251462264375,
+                "stddev": 1.525773926588917e-05,
+                "rounds": 2120,
+                "median": 0.00032602199999942627,
+                "iqr": 1.4125000003417654e-05,
+                "q1": 0.0003215584999978205,
+                "q3": 0.00033568350000123814,
+                "iqr_outliers": 58,
+                "stddev_outliers": 333,
+                "outliers": "333;58",
+                "ld15iqr": 0.00030834999999740376,
+                "hd15iqr": 0.00035727299999877005,
+                "ops": 3038.2899153750204,
+                "total": 0.6977609310000048,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_dataclass_with_sub_record_and_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_dataclass_with_sub_record_and_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_sub_record_and_enum"
+            },
+            "param": "user_advance_dataclass_with_sub_record_and_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00020237399999700756,
+                "max": 0.0003293660000025511,
+                "mean": 0.00022139989246553387,
+                "stddev": 1.1618674103159365e-05,
+                "rounds": 2827,
+                "median": 0.00021868500000010727,
+                "iqr": 1.2850250001861241e-05,
+                "q1": 0.00021385949999874754,
+                "q3": 0.00022670975000060878,
+                "iqr_outliers": 86,
+                "stddev_outliers": 588,
+                "outliers": "588;86",
+                "ld15iqr": 0.00020237399999700756,
+                "hd15iqr": 0.00024633299999976543,
+                "ops": 4516.7140275629245,
+                "total": 0.6258974960000643,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_with_defaults_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_with_defaults_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass"
+            },
+            "param": "user_advance_with_defaults_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00021071799999816676,
+                "max": 0.0005872529999990661,
+                "mean": 0.00022994084576325453,
+                "stddev": 2.275424589535906e-05,
+                "rounds": 2561,
+                "median": 0.00022369899999574727,
+                "iqr": 1.167325000217545e-05,
+                "q1": 0.00022102049999794815,
+                "q3": 0.0002326937500001236,
+                "iqr_outliers": 184,
+                "stddev_outliers": 174,
+                "outliers": "174;184",
+                "ld15iqr": 0.00021071799999816676,
+                "hd15iqr": 0.0002502050000003919,
+                "ops": 4348.944602167781,
+                "total": 0.5888785059996948,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "avro_schema_to_python_rendering",
+            "name": "test_render_avro_schema_to_python[user_advance_with_defaults_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_render_avro_schema_to_python[user_advance_with_defaults_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass_with_enum"
+            },
+            "param": "user_advance_with_defaults_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002706329999995205,
+                "max": 0.00043682800000510724,
+                "mean": 0.00028902990878381166,
+                "stddev": 1.1872099274663698e-05,
+                "rounds": 2368,
+                "median": 0.0002862354999990657,
+                "iqr": 1.2470000005038173e-05,
+                "q1": 0.00028278799999625903,
+                "q3": 0.0002952580000012972,
+                "iqr_outliers": 61,
+                "stddev_outliers": 438,
+                "outliers": "438;61",
+                "ld15iqr": 0.0002706329999995205,
+                "hd15iqr": 0.0003141419999934669,
+                "ops": 3459.849550545923,
+                "total": 0.684422824000066,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_dataclass]",
+            "params": {
+                "fixture_name": "user_dataclass"
+            },
+            "param": "user_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.0468999998211075e-05,
+                "max": 0.00010464100000007193,
+                "mean": 4.5012324625092495e-05,
+                "stddev": 3.952266168458167e-06,
+                "rounds": 2067,
+                "median": 4.409699999996519e-05,
+                "iqr": 1.9332499974211714e-06,
+                "q1": 4.322850000271217e-05,
+                "q3": 4.516175000013334e-05,
+                "iqr_outliers": 189,
+                "stddev_outliers": 190,
+                "outliers": "190;189",
+                "ld15iqr": 4.0468999998211075e-05,
+                "hd15iqr": 4.806600000506478e-05,
+                "ops": 22216.137654053568,
+                "total": 0.09304047500006618,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_dataclass_with_doc]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_dataclass_with_doc]",
+            "params": {
+                "fixture_name": "user_dataclass_with_doc"
+            },
+            "param": "user_dataclass_with_doc",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.9340000000720465e-05,
+                "max": 8.442499999716802e-05,
+                "mean": 4.440921521652094e-05,
+                "stddev": 4.486845446434195e-06,
+                "rounds": 2379,
+                "median": 4.328200000003335e-05,
+                "iqr": 2.1254999964526178e-06,
+                "q1": 4.23595000000887e-05,
+                "q3": 4.448499999654132e-05,
+                "iqr_outliers": 234,
+                "stddev_outliers": 220,
+                "outliers": "220;234",
+                "ld15iqr": 3.9340000000720465e-05,
+                "hd15iqr": 4.7758999997427054e-05,
+                "ops": 22517.848944738475,
+                "total": 0.10564952300010333,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_dataclass_with_field_metadata]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_dataclass_with_field_metadata]",
+            "params": {
+                "fixture_name": "user_dataclass_with_field_metadata"
+            },
+            "param": "user_dataclass_with_field_metadata",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.926099999773669e-05,
+                "max": 9.510799999645769e-05,
+                "mean": 4.426800098881262e-05,
+                "stddev": 3.949729955814319e-06,
+                "rounds": 3034,
+                "median": 4.3398499997238105e-05,
+                "iqr": 1.957999998580817e-06,
+                "q1": 4.2517000004238525e-05,
+                "q3": 4.447500000281934e-05,
+                "iqr_outliers": 246,
+                "stddev_outliers": 255,
+                "outliers": "255;246",
+                "ld15iqr": 3.9626999999597956e-05,
+                "hd15iqr": 4.742499999821348e-05,
+                "ops": 22589.680529118974,
+                "total": 0.1343091150000575,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_v2_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_v2_dataclass]",
+            "params": {
+                "fixture_name": "user_v2_dataclass"
+            },
+            "param": "user_v2_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.6580999997017898e-05,
+                "max": 6.542700000267132e-05,
+                "mean": 1.8545595083962023e-05,
+                "stddev": 2.486070994495487e-06,
+                "rounds": 3092,
+                "median": 1.8025999999338183e-05,
+                "iqr": 7.66999992407591e-07,
+                "q1": 1.7704000001117493e-05,
+                "q3": 1.8470999993525083e-05,
+                "iqr_outliers": 232,
+                "stddev_outliers": 145,
+                "outliers": "145;232",
+                "ld15iqr": 1.6580999997017898e-05,
+                "hd15iqr": 1.9635000001017033e-05,
+                "ops": 53921.16000983901,
+                "total": 0.05734297999961058,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_extra_avro_atributes_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_extra_avro_atributes_dataclass]",
+            "params": {
+                "fixture_name": "user_extra_avro_atributes_dataclass"
+            },
+            "param": "user_extra_avro_atributes_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 1.6553000001806595e-05,
+                "max": 7.500099999901977e-05,
+                "mean": 1.8425744100088658e-05,
+                "stddev": 2.466196147320327e-06,
+                "rounds": 3517,
+                "median": 1.7923999998004092e-05,
+                "iqr": 7.605000025279196e-07,
+                "q1": 1.7595750000154453e-05,
+                "q3": 1.8356250002682373e-05,
+                "iqr_outliers": 261,
+                "stddev_outliers": 172,
+                "outliers": "172;261",
+                "ld15iqr": 1.6553000001806595e-05,
+                "hd15iqr": 1.951400000166359e-05,
+                "ops": 54271.892335419354,
+                "total": 0.06480334200001181,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_dataclass"
+            },
+            "param": "user_advance_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.311499999535954e-05,
+                "max": 0.00014643600000141532,
+                "mean": 9.135239004153614e-05,
+                "stddev": 6.538050851299891e-06,
+                "rounds": 1205,
+                "median": 8.955599999893593e-05,
+                "iqr": 3.057000002471e-06,
+                "q1": 8.837624999813443e-05,
+                "q3": 9.143325000060543e-05,
+                "iqr_outliers": 159,
+                "stddev_outliers": 130,
+                "outliers": "130;159",
+                "ld15iqr": 8.388199999842527e-05,
+                "hd15iqr": 9.610899999756839e-05,
+                "ops": 10946.621096014233,
+                "total": 0.11007963000005105,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_enum"
+            },
+            "param": "user_advance_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 9.28059999978359e-05,
+                "max": 0.0035788140000008184,
+                "mean": 0.00010420832947976802,
+                "stddev": 0.00010009737854224883,
+                "rounds": 1211,
+                "median": 9.968700000229092e-05,
+                "iqr": 3.4205000023490584e-06,
+                "q1": 9.854125000074987e-05,
+                "q3": 0.00010196175000309893,
+                "iqr_outliers": 138,
+                "stddev_outliers": 1,
+                "outliers": "1;138",
+                "ld15iqr": 9.34649999990711e-05,
+                "hd15iqr": 0.00010716699999591128,
+                "ops": 9596.161890246492,
+                "total": 0.12619628699999907,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_dataclass_with_union_enum]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_dataclass_with_union_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum"
+            },
+            "param": "user_advance_dataclass_with_union_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 9.482000000105018e-05,
+                "max": 0.00015831300000002102,
+                "mean": 0.00010399127522201613,
+                "stddev": 5.486159335142361e-06,
+                "rounds": 1239,
+                "median": 0.000102925000000198,
+                "iqr": 4.9764999996426695e-06,
+                "q1": 0.00010053150000288724,
+                "q3": 0.00010550800000252991,
+                "iqr_outliers": 94,
+                "stddev_outliers": 260,
+                "outliers": "260;94",
+                "ld15iqr": 9.482000000105018e-05,
+                "hd15iqr": 0.00011300399999925048,
+                "ops": 9616.191337831471,
+                "total": 0.128845190000078,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_dataclass_with_union_enum_with_annotated]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_dataclass_with_union_enum_with_annotated]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum_with_annotated"
+            },
+            "param": "user_advance_dataclass_with_union_enum_with_annotated",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00010067799999546878,
+                "max": 0.00016583899999744744,
+                "mean": 0.00011100866239993366,
+                "stddev": 6.6446065536115496e-06,
+                "rounds": 1250,
+                "median": 0.00010981700000556316,
+                "iqr": 5.211000001281718e-06,
+                "q1": 0.00010704700000019329,
+                "q3": 0.00011225800000147501,
+                "iqr_outliers": 103,
+                "stddev_outliers": 200,
+                "outliers": "200;103",
+                "ld15iqr": 0.00010067799999546878,
+                "hd15iqr": 0.00012009099999943373,
+                "ops": 9008.306004060072,
+                "total": 0.13876082799991707,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_dataclass_with_sub_record_and_enum]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_dataclass_with_sub_record_and_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_sub_record_and_enum"
+            },
+            "param": "user_advance_dataclass_with_sub_record_and_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 5.484000000421929e-05,
+                "max": 9.564999999867041e-05,
+                "mean": 6.188180116965091e-05,
+                "stddev": 4.65492955893019e-06,
+                "rounds": 1368,
+                "median": 6.102399999718955e-05,
+                "iqr": 3.7454999990416127e-06,
+                "q1": 5.916149999762865e-05,
+                "q3": 6.290699999667027e-05,
+                "iqr_outliers": 100,
+                "stddev_outliers": 197,
+                "outliers": "197;100",
+                "ld15iqr": 5.484000000421929e-05,
+                "hd15iqr": 6.853600000056304e-05,
+                "ops": 16159.839906056846,
+                "total": 0.08465430400008245,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_with_defaults_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_with_defaults_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass"
+            },
+            "param": "user_advance_with_defaults_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.640800000530135e-05,
+                "max": 0.00013646000000022696,
+                "mean": 8.366391812864409e-05,
+                "stddev": 6.710303465821044e-06,
+                "rounds": 1539,
+                "median": 8.19500000019957e-05,
+                "iqr": 3.627250004356597e-06,
+                "q1": 8.047524999810207e-05,
+                "q3": 8.410250000245867e-05,
+                "iqr_outliers": 152,
+                "stddev_outliers": 145,
+                "outliers": "145;152",
+                "ld15iqr": 7.640800000530135e-05,
+                "hd15iqr": 8.955999999926689e-05,
+                "ops": 11952.583890015416,
+                "total": 0.12875876999998326,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "fake_data_generation",
+            "name": "test_fake[user_advance_with_defaults_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_fake[user_advance_with_defaults_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass_with_enum"
+            },
+            "param": "user_advance_with_defaults_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.669199999644661e-05,
+                "max": 0.00014435399999968013,
+                "mean": 9.393752578065581e-05,
+                "stddev": 5.123777576300241e-06,
+                "rounds": 1377,
+                "median": 9.263900000178182e-05,
+                "iqr": 3.2487500050137896e-06,
+                "q1": 9.13479999979927e-05,
+                "q3": 9.459675000300649e-05,
+                "iqr_outliers": 150,
+                "stddev_outliers": 220,
+                "outliers": "220;150",
+                "ld15iqr": 8.669199999644661e-05,
+                "hd15iqr": 9.949300000045014e-05,
+                "ops": 10645.372993270024,
+                "total": 0.12935197299996304,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_dataclass]",
+            "params": {
+                "fixture_name": "user_dataclass"
+            },
+            "param": "user_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.20099999998547e-05,
+                "max": 0.00013613000000134434,
+                "mean": 8.935510386616028e-05,
+                "stddev": 5.909881099752203e-06,
+                "rounds": 1733,
+                "median": 8.7725000000205e-05,
+                "iqr": 3.4442499963205364e-06,
+                "q1": 8.627700000118921e-05,
+                "q3": 8.972124999750974e-05,
+                "iqr_outliers": 227,
+                "stddev_outliers": 246,
+                "outliers": "246;227",
+                "ld15iqr": 8.20099999998547e-05,
+                "hd15iqr": 9.500400000206355e-05,
+                "ops": 11191.302530383053,
+                "total": 0.15485239500005576,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_dataclass_with_doc]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_dataclass_with_doc]",
+            "params": {
+                "fixture_name": "user_dataclass_with_doc"
+            },
+            "param": "user_dataclass_with_doc",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.149399999979323e-05,
+                "max": 0.00016254999999887332,
+                "mean": 8.948757293742249e-05,
+                "stddev": 7.593215301498037e-06,
+                "rounds": 1515,
+                "median": 8.729999999701477e-05,
+                "iqr": 4.44699999668785e-06,
+                "q1": 8.573900000286017e-05,
+                "q3": 9.018599999954802e-05,
+                "iqr_outliers": 161,
+                "stddev_outliers": 163,
+                "outliers": "163;161",
+                "ld15iqr": 8.149399999979323e-05,
+                "hd15iqr": 9.687100000377313e-05,
+                "ops": 11174.735968080027,
+                "total": 0.13557367300019507,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_dataclass_with_field_metadata]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_dataclass_with_field_metadata]",
+            "params": {
+                "fixture_name": "user_dataclass_with_field_metadata"
+            },
+            "param": "user_dataclass_with_field_metadata",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.071799999953555e-05,
+                "max": 0.00013327100000282144,
+                "mean": 8.867782522245177e-05,
+                "stddev": 5.504319909923959e-06,
+                "rounds": 1911,
+                "median": 8.713199999732524e-05,
+                "iqr": 4.569999994430418e-06,
+                "q1": 8.548275000563876e-05,
+                "q3": 9.005275000006918e-05,
+                "iqr_outliers": 151,
+                "stddev_outliers": 314,
+                "outliers": "314;151",
+                "ld15iqr": 8.071799999953555e-05,
+                "hd15iqr": 9.696899999767084e-05,
+                "ops": 11276.776324762826,
+                "total": 0.16946332400010533,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_v2_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_v2_dataclass]",
+            "params": {
+                "fixture_name": "user_v2_dataclass"
+            },
+            "param": "user_v2_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.001500000327951e-05,
+                "max": 8.247599999577915e-05,
+                "mean": 4.508292639326704e-05,
+                "stddev": 4.3832836909591995e-06,
+                "rounds": 1902,
+                "median": 4.3996499996978855e-05,
+                "iqr": 2.4180000082196784e-06,
+                "q1": 4.293699999635692e-05,
+                "q3": 4.5355000004576596e-05,
+                "iqr_outliers": 183,
+                "stddev_outliers": 181,
+                "outliers": "181;183",
+                "ld15iqr": 4.001500000327951e-05,
+                "hd15iqr": 4.908399999692392e-05,
+                "ops": 22181.34624351595,
+                "total": 0.08574772599999392,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_extra_avro_atributes_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_extra_avro_atributes_dataclass]",
+            "params": {
+                "fixture_name": "user_extra_avro_atributes_dataclass"
+            },
+            "param": "user_extra_avro_atributes_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 3.943299999775718e-05,
+                "max": 0.00010558099999968817,
+                "mean": 4.482881337705257e-05,
+                "stddev": 4.21943628305226e-06,
+                "rounds": 2138,
+                "median": 4.377199999794357e-05,
+                "iqr": 2.3430000055668643e-06,
+                "q1": 4.282799999799636e-05,
+                "q3": 4.517100000356322e-05,
+                "iqr_outliers": 201,
+                "stddev_outliers": 200,
+                "outliers": "200;201",
+                "ld15iqr": 3.943299999775718e-05,
+                "hd15iqr": 4.8696000000347794e-05,
+                "ops": 22307.081643876172,
+                "total": 0.0958440030001384,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_dataclass"
+            },
+            "param": "user_advance_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0001739819999997394,
+                "max": 0.0002987610000033669,
+                "mean": 0.0001877450157768396,
+                "stddev": 1.3610122100158795e-05,
+                "rounds": 824,
+                "median": 0.00018379499999809923,
+                "iqr": 8.40200000240543e-06,
+                "q1": 0.00018158899999676237,
+                "q3": 0.0001899909999991678,
+                "iqr_outliers": 53,
+                "stddev_outliers": 60,
+                "outliers": "60;53",
+                "ld15iqr": 0.0001739819999997394,
+                "hd15iqr": 0.00020266700000348692,
+                "ops": 5326.373090983334,
+                "total": 0.15470189300011583,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_enum"
+            },
+            "param": "user_advance_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00019648199999977578,
+                "max": 0.00030528599999968264,
+                "mean": 0.00020939461213723444,
+                "stddev": 9.57037076363087e-06,
+                "rounds": 758,
+                "median": 0.00020644399999980578,
+                "iqr": 8.717000000046937e-06,
+                "q1": 0.00020435399999740866,
+                "q3": 0.0002130709999974556,
+                "iqr_outliers": 27,
+                "stddev_outliers": 172,
+                "outliers": "172;27",
+                "ld15iqr": 0.00019648199999977578,
+                "hd15iqr": 0.00022640999999623546,
+                "ops": 4775.672066216362,
+                "total": 0.1587211160000237,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_dataclass_with_union_enum]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_dataclass_with_union_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum"
+            },
+            "param": "user_advance_dataclass_with_union_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00019643599999596972,
+                "max": 0.00027284800000160203,
+                "mean": 0.00021443328652749787,
+                "stddev": 1.1052727102052021e-05,
+                "rounds": 527,
+                "median": 0.00021351999999552618,
+                "iqr": 1.2759499998793444e-05,
+                "q1": 0.00020691049999932432,
+                "q3": 0.00021966999999811776,
+                "iqr_outliers": 14,
+                "stddev_outliers": 124,
+                "outliers": "124;14",
+                "ld15iqr": 0.00019643599999596972,
+                "hd15iqr": 0.00023942800000043007,
+                "ops": 4663.455082901809,
+                "total": 0.11300634199999138,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_dataclass_with_union_enum_with_annotated]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_dataclass_with_union_enum_with_annotated]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_union_enum_with_annotated"
+            },
+            "param": "user_advance_dataclass_with_union_enum_with_annotated",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00020960499999489457,
+                "max": 0.00031104600000020355,
+                "mean": 0.00022895138260871614,
+                "stddev": 1.2173504630558782e-05,
+                "rounds": 690,
+                "median": 0.00022797999999824015,
+                "iqr": 1.2468000001319979e-05,
+                "q1": 0.00022112499999593638,
+                "q3": 0.00023359299999725636,
+                "iqr_outliers": 21,
+                "stddev_outliers": 150,
+                "outliers": "150;21",
+                "ld15iqr": 0.00020960499999489457,
+                "hd15iqr": 0.000253732999993872,
+                "ops": 4367.739511357422,
+                "total": 0.15797645400001414,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_dataclass_with_sub_record_and_enum]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_dataclass_with_sub_record_and_enum]",
+            "params": {
+                "fixture_name": "user_advance_dataclass_with_sub_record_and_enum"
+            },
+            "param": "user_advance_dataclass_with_sub_record_and_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0001257099999989464,
+                "max": 0.0004479979999985062,
+                "mean": 0.0001472866465054278,
+                "stddev": 3.108878433221715e-05,
+                "rounds": 744,
+                "median": 0.00014147799999975064,
+                "iqr": 1.1385999997060026e-05,
+                "q1": 0.00013429450000046472,
+                "q3": 0.00014568049999752475,
+                "iqr_outliers": 69,
+                "stddev_outliers": 53,
+                "outliers": "53;69",
+                "ld15iqr": 0.0001257099999989464,
+                "hd15iqr": 0.00016278500000055374,
+                "ops": 6789.481760406216,
+                "total": 0.10958126500003829,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_with_defaults_dataclass]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_with_defaults_dataclass]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass"
+            },
+            "param": "user_advance_with_defaults_dataclass",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00015996400000517497,
+                "max": 0.0002427020000013158,
+                "mean": 0.0001731630011125074,
+                "stddev": 1.0278593232626345e-05,
+                "rounds": 899,
+                "median": 0.00016997099999827014,
+                "iqr": 7.745750000509588e-06,
+                "q1": 0.0001678434999998757,
+                "q3": 0.00017558925000038528,
+                "iqr_outliers": 50,
+                "stddev_outliers": 135,
+                "outliers": "135;50",
+                "ld15iqr": 0.00015996400000517497,
+                "hd15iqr": 0.00018751000000349904,
+                "ops": 5774.905687562439,
+                "total": 0.15567353800014416,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "binary_serialization",
+            "name": "test_serialization[user_advance_with_defaults_dataclass_with_enum]",
+            "fullname": "tests/test_benchmarks.py::test_serialization[user_advance_with_defaults_dataclass_with_enum]",
+            "params": {
+                "fixture_name": "user_advance_with_defaults_dataclass_with_enum"
+            },
+            "param": "user_advance_with_defaults_dataclass_with_enum",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00018367300000221576,
+                "max": 0.0003538509999998496,
+                "mean": 0.00019871668960458252,
+                "stddev": 1.352762193772239e-05,
+                "rounds": 683,
+                "median": 0.00019421200000380168,
+                "iqr": 9.242500000894438e-06,
+                "q1": 0.00019214525000066374,
+                "q3": 0.00020138775000155817,
+                "iqr_outliers": 41,
+                "stddev_outliers": 56,
+                "outliers": "56;41",
+                "ld15iqr": 0.00018367300000221576,
+                "hd15iqr": 0.00021545399999922665,
+                "ops": 5032.28995002813,
+                "total": 0.13572349899992986,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema]",
+            "params": {
+                "fixture_name": "schema"
+            },
+            "param": "schema",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0001355349999982991,
+                "max": 0.0004756840000013085,
+                "mean": 0.00014751472559166776,
+                "stddev": 1.4822966294041271e-05,
+                "rounds": 1352,
+                "median": 0.00014384149999457918,
+                "iqr": 6.963000000581587e-06,
+                "q1": 0.00014195450000187293,
+                "q3": 0.00014891750000245452,
+                "iqr_outliers": 94,
+                "stddev_outliers": 71,
+                "outliers": "71;94",
+                "ld15iqr": 0.0001355349999982991,
+                "hd15iqr": 0.00015943200000378965,
+                "ops": 6778.984240312915,
+                "total": 0.1994399089999348,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_2]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_2]",
+            "params": {
+                "fixture_name": "schema_2"
+            },
+            "param": "schema_2",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.193399999432359e-05,
+                "max": 0.000780935999998178,
+                "mean": 6.867500385827339e-05,
+                "stddev": 1.6191581439099956e-05,
+                "rounds": 5702,
+                "median": 6.683350000358246e-05,
+                "iqr": 2.6659999932121536e-06,
+                "q1": 6.586900000371543e-05,
+                "q3": 6.853499999692758e-05,
+                "iqr_outliers": 633,
+                "stddev_outliers": 87,
+                "outliers": "87;633",
+                "ld15iqr": 6.193399999432359e-05,
+                "hd15iqr": 7.254100000153585e-05,
+                "ops": 14561.338825167439,
+                "total": 0.3915848719998749,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_invalid_python_identifiers]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_invalid_python_identifiers]",
+            "params": {
+                "fixture_name": "schema_with_invalid_python_identifiers"
+            },
+            "param": "schema_with_invalid_python_identifiers",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00012250300000005154,
+                "max": 0.000677042999996047,
+                "mean": 0.00013296696448284107,
+                "stddev": 1.3948017497643573e-05,
+                "rounds": 4167,
+                "median": 0.00013038099999818087,
+                "iqr": 5.221249995912558e-06,
+                "q1": 0.00012899775000363434,
+                "q3": 0.0001342189999995469,
+                "iqr_outliers": 356,
+                "stddev_outliers": 158,
+                "outliers": "158;356",
+                "ld15iqr": 0.00012250300000005154,
+                "hd15iqr": 0.00014207999999626963,
+                "ops": 7520.6650305162575,
+                "total": 0.5540733409999987,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_python_keywords]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_python_keywords]",
+            "params": {
+                "fixture_name": "schema_with_python_keywords"
+            },
+            "param": "schema_with_python_keywords",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 7.595600000342984e-05,
+                "max": 0.0011675459999977988,
+                "mean": 8.331934534479408e-05,
+                "stddev": 1.9800287144622258e-05,
+                "rounds": 5467,
+                "median": 8.128300000009858e-05,
+                "iqr": 2.856749999224917e-06,
+                "q1": 8.015099999880704e-05,
+                "q3": 8.300774999803195e-05,
+                "iqr_outliers": 642,
+                "stddev_outliers": 93,
+                "outliers": "93;642",
+                "ld15iqr": 7.595600000342984e-05,
+                "hd15iqr": 8.730800000478212e-05,
+                "ops": 12002.0146085135,
+                "total": 0.45550686099998927,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_no_fields]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_no_fields]",
+            "params": {
+                "fixture_name": "schema_with_no_fields"
+            },
+            "param": "schema_with_no_fields",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 4.334100000136232e-05,
+                "max": 0.001221022000002847,
+                "mean": 4.861937999765528e-05,
+                "stddev": 1.7882191686420052e-05,
+                "rounds": 8379,
+                "median": 4.722300000281621e-05,
+                "iqr": 2.068749996197994e-06,
+                "q1": 4.635725000312618e-05,
+                "q3": 4.8425999999324176e-05,
+                "iqr_outliers": 830,
+                "stddev_outliers": 85,
+                "outliers": "85;830",
+                "ld15iqr": 4.334100000136232e-05,
+                "hd15iqr": 5.15300000003549e-05,
+                "ops": 20567.929908777653,
+                "total": 0.4073817850003536,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_primitive_types_as_defined_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_primitive_types_as_defined_types]",
+            "params": {
+                "fixture_name": "schema_primitive_types_as_defined_types"
+            },
+            "param": "schema_primitive_types_as_defined_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00014382800000589668,
+                "max": 0.00034420200000084833,
+                "mean": 0.00015460372387552816,
+                "stddev": 1.0089678943501859e-05,
+                "rounds": 2890,
+                "median": 0.00015206850000382133,
+                "iqr": 6.810999991557765e-06,
+                "q1": 0.00015011100000350552,
+                "q3": 0.0001569219999950633,
+                "iqr_outliers": 162,
+                "stddev_outliers": 267,
+                "outliers": "267;162",
+                "ld15iqr": 0.00014382800000589668,
+                "hd15iqr": 0.00016716000000371878,
+                "ops": 6468.149504633552,
+                "total": 0.4468047620002764,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_nulls]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_nulls]",
+            "params": {
+                "fixture_name": "schema_with_nulls"
+            },
+            "param": "schema_with_nulls",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00012961100000552506,
+                "max": 0.000689506000000506,
+                "mean": 0.00014000622084623982,
+                "stddev": 1.3676922369506874e-05,
+                "rounds": 3876,
+                "median": 0.00013726199999908317,
+                "iqr": 5.733000001839628e-06,
+                "q1": 0.00013571899999931247,
+                "q3": 0.0001414520000011521,
+                "iqr_outliers": 266,
+                "stddev_outliers": 156,
+                "outliers": "156;266",
+                "ld15iqr": 0.00012961100000552506,
+                "hd15iqr": 0.0001500680000035004,
+                "ops": 7142.539766845348,
+                "total": 0.5426641120000255,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_unions]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_unions]",
+            "params": {
+                "fixture_name": "schema_with_unions"
+            },
+            "param": "schema_with_unions",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00015717000000137205,
+                "max": 0.00035349299999865025,
+                "mean": 0.00016943408846717097,
+                "stddev": 1.045152340073557e-05,
+                "rounds": 3425,
+                "median": 0.00016684799999922006,
+                "iqr": 6.936000005453025e-06,
+                "q1": 0.00016481224999864708,
+                "q3": 0.0001717482500041001,
+                "iqr_outliers": 167,
+                "stddev_outliers": 311,
+                "outliers": "311;167",
+                "ld15iqr": 0.00015717000000137205,
+                "hd15iqr": 0.0001821890000002213,
+                "ops": 5902.000058233601,
+                "total": 0.5803117530000605,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_array_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_array_types]",
+            "params": {
+                "fixture_name": "schema_with_array_types"
+            },
+            "param": "schema_with_array_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0001439869999941834,
+                "max": 0.0003138860000007071,
+                "mean": 0.0001552398667218349,
+                "stddev": 1.0377696659599633e-05,
+                "rounds": 3624,
+                "median": 0.0001524825000025487,
+                "iqr": 6.15349999932846e-06,
+                "q1": 0.00015084300000012263,
+                "q3": 0.0001569964999994511,
+                "iqr_outliers": 215,
+                "stddev_outliers": 260,
+                "outliers": "260;215",
+                "ld15iqr": 0.0001439869999941834,
+                "hd15iqr": 0.00016623900000212188,
+                "ops": 6441.644283242272,
+                "total": 0.5625892769999297,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_map_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_map_types]",
+            "params": {
+                "fixture_name": "schema_with_map_types"
+            },
+            "param": "schema_with_map_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00014437799999456047,
+                "max": 0.0005579389999965656,
+                "mean": 0.00015481169850589725,
+                "stddev": 1.0836092066365368e-05,
+                "rounds": 3748,
+                "median": 0.0001524654999975894,
+                "iqr": 6.284999997774321e-06,
+                "q1": 0.00015067800000068132,
+                "q3": 0.00015696299999845564,
+                "iqr_outliers": 196,
+                "stddev_outliers": 242,
+                "outliers": "242;196",
+                "ld15iqr": 0.00014437799999456047,
+                "hd15iqr": 0.00016639999999767952,
+                "ops": 6459.460167746348,
+                "total": 0.5802342460001029,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_fixed_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_fixed_types]",
+            "params": {
+                "fixture_name": "schema_with_fixed_types"
+            },
+            "param": "schema_with_fixed_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.605299999762337e-05,
+                "max": 0.0007111289999954806,
+                "mean": 7.27099663763354e-05,
+                "stddev": 1.1604404178238119e-05,
+                "rounds": 4937,
+                "median": 7.093700000382341e-05,
+                "iqr": 2.7350000095793803e-06,
+                "q1": 6.986974999279028e-05,
+                "q3": 7.260475000236966e-05,
+                "iqr_outliers": 573,
+                "stddev_outliers": 200,
+                "outliers": "200;573",
+                "ld15iqr": 6.605299999762337e-05,
+                "hd15iqr": 7.670899999823177e-05,
+                "ops": 13753.272760767852,
+                "total": 0.35896910399996784,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_enum_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_enum_types]",
+            "params": {
+                "fixture_name": "schema_with_enum_types"
+            },
+            "param": "schema_with_enum_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00027992200000426237,
+                "max": 0.000572808000001146,
+                "mean": 0.00030552683349475366,
+                "stddev": 2.059942719495332e-05,
+                "rounds": 2066,
+                "median": 0.00030161500000502883,
+                "iqr": 1.4653000008024719e-05,
+                "q1": 0.0002955429999929038,
+                "q3": 0.0003101960000009285,
+                "iqr_outliers": 100,
+                "stddev_outliers": 172,
+                "outliers": "172;100",
+                "ld15iqr": 0.00027992200000426237,
+                "hd15iqr": 0.0003323760000029097,
+                "ops": 3273.034936282189,
+                "total": 0.6312184380001611,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_enum_types_with_inner_default]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_enum_types_with_inner_default]",
+            "params": {
+                "fixture_name": "schema_with_enum_types_with_inner_default"
+            },
+            "param": "schema_with_enum_types_with_inner_default",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00025639000000410306,
+                "max": 0.0005146409999952084,
+                "mean": 0.0002794172764226586,
+                "stddev": 1.5105854319135566e-05,
+                "rounds": 2460,
+                "median": 0.0002765354999993974,
+                "iqr": 1.2765500009948028e-05,
+                "q1": 0.00027126149998935034,
+                "q3": 0.00028402699999929837,
+                "iqr_outliers": 87,
+                "stddev_outliers": 277,
+                "outliers": "277;87",
+                "ld15iqr": 0.00025639000000410306,
+                "hd15iqr": 0.00030328000001134114,
+                "ops": 3578.8767709816084,
+                "total": 0.6873664999997402,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_enum_in_isolation]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_enum_in_isolation]",
+            "params": {
+                "fixture_name": "schema_enum_in_isolation"
+            },
+            "param": "schema_enum_in_isolation",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 5.788999999367661e-05,
+                "max": 0.0004676489999866362,
+                "mean": 6.421599327085284e-05,
+                "stddev": 8.223516488500364e-06,
+                "rounds": 6390,
+                "median": 6.286149999823465e-05,
+                "iqr": 2.6119999887441736e-06,
+                "q1": 6.177500000603686e-05,
+                "q3": 6.438699999478104e-05,
+                "iqr_outliers": 679,
+                "stddev_outliers": 383,
+                "outliers": "383;679",
+                "ld15iqr": 5.788999999367661e-05,
+                "hd15iqr": 6.830599998863818e-05,
+                "ops": 15572.444636683562,
+                "total": 0.41034019700074964,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_enum_types_case_sensitivity]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_enum_types_case_sensitivity]",
+            "params": {
+                "fixture_name": "schema_with_enum_types_case_sensitivity"
+            },
+            "param": "schema_with_enum_types_case_sensitivity",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.896499998911622e-05,
+                "max": 0.0003744279999864375,
+                "mean": 9.655241840325187e-05,
+                "stddev": 8.065664349034259e-06,
+                "rounds": 4847,
+                "median": 9.470999999905416e-05,
+                "iqr": 3.4937499897580437e-06,
+                "q1": 9.360225000420996e-05,
+                "q3": 9.709599999396801e-05,
+                "iqr_outliers": 544,
+                "stddev_outliers": 413,
+                "outliers": "413;544",
+                "ld15iqr": 8.896499998911622e-05,
+                "hd15iqr": 0.00010238199999434983,
+                "ops": 10357.068383554028,
+                "total": 0.4679895720005618,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_enum_types_no_pascal_case]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_enum_types_no_pascal_case]",
+            "params": {
+                "fixture_name": "schema_with_enum_types_no_pascal_case"
+            },
+            "param": "schema_with_enum_types_no_pascal_case",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00021438800000339597,
+                "max": 0.0004277940000037006,
+                "mean": 0.00023298509787755863,
+                "stddev": 1.550506791232983e-05,
+                "rounds": 2544,
+                "median": 0.00022932849999790506,
+                "iqr": 1.0776000003431818e-05,
+                "q1": 0.00022598150000163741,
+                "q3": 0.00023675750000506923,
+                "iqr_outliers": 118,
+                "stddev_outliers": 177,
+                "outliers": "177;118",
+                "ld15iqr": 0.00021438800000339597,
+                "hd15iqr": 0.0002534329999974716,
+                "ops": 4292.120007287046,
+                "total": 0.5927140890005091,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_custom_inner_names]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_custom_inner_names]",
+            "params": {
+                "fixture_name": "schema_with_custom_inner_names"
+            },
+            "param": "schema_with_custom_inner_names",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00016417899999510155,
+                "max": 0.0006117799999998397,
+                "mean": 0.00017757559902484431,
+                "stddev": 1.3854097938580202e-05,
+                "rounds": 3282,
+                "median": 0.0001745435000017892,
+                "iqr": 7.519999982719128e-06,
+                "q1": 0.00017234500000995467,
+                "q3": 0.0001798649999926738,
+                "iqr_outliers": 156,
+                "stddev_outliers": 150,
+                "outliers": "150;156",
+                "ld15iqr": 0.00016417899999510155,
+                "hd15iqr": 0.00019126099999766666,
+                "ops": 5631.404345481564,
+                "total": 0.582803115999539,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_one_relationship]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_one_relationship]",
+            "params": {
+                "fixture_name": "schema_one_to_one_relationship"
+            },
+            "param": "schema_one_to_one_relationship",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00018482899999128222,
+                "max": 0.00035079600000642586,
+                "mean": 0.00019990061541097474,
+                "stddev": 1.0608375737413712e-05,
+                "rounds": 2933,
+                "median": 0.00019724399999176967,
+                "iqr": 8.517000008367859e-06,
+                "q1": 0.00019458124999260917,
+                "q3": 0.00020309825000097703,
+                "iqr_outliers": 146,
+                "stddev_outliers": 493,
+                "outliers": "493;146",
+                "ld15iqr": 0.00018482899999128222,
+                "hd15iqr": 0.00021589000000687975,
+                "ops": 5002.485850001535,
+                "total": 0.5863085050003889,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_relationship_array_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_relationship_array_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_many_relationship_array_clashes_types"
+            },
+            "param": "schema_one_to_many_relationship_array_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00017563199999415247,
+                "max": 0.0003615269999954762,
+                "mean": 0.00018852489355681583,
+                "stddev": 1.1281703074979086e-05,
+                "rounds": 3166,
+                "median": 0.00018555200000491823,
+                "iqr": 7.64199999991888e-06,
+                "q1": 0.00018342799999970794,
+                "q3": 0.00019106999999962682,
+                "iqr_outliers": 192,
+                "stddev_outliers": 303,
+                "outliers": "303;192",
+                "ld15iqr": 0.00017563199999415247,
+                "hd15iqr": 0.0002026029999910861,
+                "ops": 5304.339289806466,
+                "total": 0.5968698130008789,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_relationship_map_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_relationship_map_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_many_relationship_map_clashes_types"
+            },
+            "param": "schema_one_to_many_relationship_map_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00017476599998644815,
+                "max": 0.0003641229999971074,
+                "mean": 0.0001876384846940088,
+                "stddev": 1.0303063306252408e-05,
+                "rounds": 3332,
+                "median": 0.0001847675000021809,
+                "iqr": 7.568500002719247e-06,
+                "q1": 0.00018274349999813921,
+                "q3": 0.00019031200000085846,
+                "iqr_outliers": 190,
+                "stddev_outliers": 471,
+                "outliers": "471;190",
+                "ld15iqr": 0.00017476599998644815,
+                "hd15iqr": 0.0002017409999979236,
+                "ops": 5329.397120376178,
+                "total": 0.6252114310004373,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_enum_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_enum_clashes_types]",
+            "params": {
+                "fixture_name": "schema_with_enum_clashes_types"
+            },
+            "param": "schema_with_enum_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00017714199999829816,
+                "max": 0.000788041000006956,
+                "mean": 0.00019100172727272574,
+                "stddev": 1.6782293084283716e-05,
+                "rounds": 3003,
+                "median": 0.00018753800000581577,
+                "iqr": 8.70474999814519e-06,
+                "q1": 0.00018492199999542436,
+                "q3": 0.00019362674999356955,
+                "iqr_outliers": 147,
+                "stddev_outliers": 136,
+                "outliers": "136;147",
+                "ld15iqr": 0.00017714199999829816,
+                "hd15iqr": 0.00020672099999785587,
+                "ops": 5235.554747482097,
+                "total": 0.5735781869999954,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_relationship_multiple_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_relationship_multiple_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_many_relationship_multiple_clashes_types"
+            },
+            "param": "schema_one_to_many_relationship_multiple_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0001974139999987301,
+                "max": 0.000697536999993531,
+                "mean": 0.00021670928376118048,
+                "stddev": 2.5274961427476428e-05,
+                "rounds": 2999,
+                "median": 0.00021050299999103572,
+                "iqr": 1.1864249994886222e-05,
+                "q1": 0.0002068364999985306,
+                "q3": 0.00021870074999341682,
+                "iqr_outliers": 250,
+                "stddev_outliers": 211,
+                "outliers": "211;250",
+                "ld15iqr": 0.0001974139999987301,
+                "hd15iqr": 0.0002365320000023985,
+                "ops": 4614.476974147666,
+                "total": 0.6499111419997803,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_relationship_with_late_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_relationship_with_late_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_many_relationship_with_late_clashes_types"
+            },
+            "param": "schema_one_to_many_relationship_with_late_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00020200800000225172,
+                "max": 0.00044762199999581753,
+                "mean": 0.000218993264485282,
+                "stddev": 1.653175791581905e-05,
+                "rounds": 2934,
+                "median": 0.0002153450000008661,
+                "iqr": 1.0866000010878452e-05,
+                "q1": 0.00021148199999743156,
+                "q3": 0.00022234800000831,
+                "iqr_outliers": 141,
+                "stddev_outliers": 185,
+                "outliers": "185;141",
+                "ld15iqr": 0.00020200800000225172,
+                "hd15iqr": 0.00023870199999009856,
+                "ops": 4566.350487310114,
+                "total": 0.6425262379998173,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_relationship_union_with_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_relationship_union_with_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_many_relationship_union_with_clashes_types"
+            },
+            "param": "schema_one_to_many_relationship_union_with_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00011763499999517535,
+                "max": 0.0013975159999972675,
+                "mean": 0.0001269847217575142,
+                "stddev": 2.6201080498893543e-05,
+                "rounds": 4302,
+                "median": 0.0001245469999986426,
+                "iqr": 5.931000004011366e-06,
+                "q1": 0.0001224720000010393,
+                "q3": 0.00012840300000505067,
+                "iqr_outliers": 242,
+                "stddev_outliers": 51,
+                "outliers": "51;242",
+                "ld15iqr": 0.00011763499999517535,
+                "hd15iqr": 0.00013731600000710387,
+                "ops": 7874.963114929423,
+                "total": 0.546288273000826,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_array_relationship]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_array_relationship]",
+            "params": {
+                "fixture_name": "schema_one_to_many_array_relationship"
+            },
+            "param": "schema_one_to_many_array_relationship",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00017420300000026145,
+                "max": 0.00035038600000802944,
+                "mean": 0.000187598540938713,
+                "stddev": 1.1166995219821058e-05,
+                "rounds": 2919,
+                "median": 0.0001849459999903047,
+                "iqr": 8.3887499897628e-06,
+                "q1": 0.00018209050000450588,
+                "q3": 0.00019047924999426868,
+                "iqr_outliers": 134,
+                "stddev_outliers": 299,
+                "outliers": "299;134",
+                "ld15iqr": 0.00017420300000026145,
+                "hd15iqr": 0.00020311300001196742,
+                "ops": 5330.531863393822,
+                "total": 0.5476001410001032,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_one_relationship_clashes_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_one_relationship_clashes_types]",
+            "params": {
+                "fixture_name": "schema_one_to_one_relationship_clashes_types"
+            },
+            "param": "schema_one_to_one_relationship_clashes_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00011771300000873453,
+                "max": 0.01707420099999979,
+                "mean": 0.0001318300222589173,
+                "stddev": 0.00026096998465463203,
+                "rounds": 4223,
+                "median": 0.00012621300000148494,
+                "iqr": 6.452500002751549e-06,
+                "q1": 0.00012341950000305246,
+                "q3": 0.000129872000005804,
+                "iqr_outliers": 195,
+                "stddev_outliers": 3,
+                "outliers": "3;195",
+                "ld15iqr": 0.00011771300000873453,
+                "hd15iqr": 0.00013955100000373477,
+                "ops": 7585.525534054574,
+                "total": 0.5567181839994078,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_many_map_relationship]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_many_map_relationship]",
+            "params": {
+                "fixture_name": "schema_one_to_many_map_relationship"
+            },
+            "param": "schema_one_to_many_map_relationship",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00020273700000927874,
+                "max": 0.0004215409999943631,
+                "mean": 0.0002210784206921808,
+                "stddev": 1.600280854920416e-05,
+                "rounds": 2774,
+                "median": 0.00021783799999752773,
+                "iqr": 1.1448000009295356e-05,
+                "q1": 0.00021324499999764157,
+                "q3": 0.00022469300000693693,
+                "iqr_outliers": 115,
+                "stddev_outliers": 178,
+                "outliers": "178;115",
+                "ld15iqr": 0.00020273700000927874,
+                "hd15iqr": 0.00024199899999644003,
+                "ops": 4523.2818149734885,
+                "total": 0.6132715390001096,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_one_to_self_relationship]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_one_to_self_relationship]",
+            "params": {
+                "fixture_name": "schema_one_to_self_relationship"
+            },
+            "param": "schema_one_to_self_relationship",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00011742899999944711,
+                "max": 0.00040323599999680937,
+                "mean": 0.00012602479282373586,
+                "stddev": 8.477599548256755e-06,
+                "rounds": 4069,
+                "median": 0.00012418500000421773,
+                "iqr": 4.908499999345395e-06,
+                "q1": 0.00012269525000618842,
+                "q3": 0.0001276037500055338,
+                "iqr_outliers": 337,
+                "stddev_outliers": 371,
+                "outliers": "371;337",
+                "ld15iqr": 0.00011742899999944711,
+                "hd15iqr": 0.00013497400000517246,
+                "ops": 7934.94658942742,
+                "total": 0.5127948819997812,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_multiple_levels_of_relationship]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_multiple_levels_of_relationship]",
+            "params": {
+                "fixture_name": "schema_with_multiple_levels_of_relationship"
+            },
+            "param": "schema_with_multiple_levels_of_relationship",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002724430000000666,
+                "max": 0.0007977409999995189,
+                "mean": 0.0003027142432961405,
+                "stddev": 2.4970774529270584e-05,
+                "rounds": 2051,
+                "median": 0.0002992289999923514,
+                "iqr": 1.6655750005867276e-05,
+                "q1": 0.00029121775000007233,
+                "q3": 0.0003078735000059396,
+                "iqr_outliers": 78,
+                "stddev_outliers": 120,
+                "outliers": "120;78",
+                "ld15iqr": 0.0002724430000000666,
+                "hd15iqr": 0.00033289499999966665,
+                "ops": 3303.44548413507,
+                "total": 0.6208669130003841,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_decimal_field]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_decimal_field]",
+            "params": {
+                "fixture_name": "schema_with_decimal_field"
+            },
+            "param": "schema_with_decimal_field",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 6.10529999960363e-05,
+                "max": 0.0004919769999958135,
+                "mean": 6.75036965540543e-05,
+                "stddev": 9.504055543974353e-06,
+                "rounds": 5833,
+                "median": 6.574800001146741e-05,
+                "iqr": 2.8974999999320517e-06,
+                "q1": 6.463975000414734e-05,
+                "q3": 6.75372500040794e-05,
+                "iqr_outliers": 631,
+                "stddev_outliers": 356,
+                "outliers": "356;631",
+                "ld15iqr": 6.10529999960363e-05,
+                "hd15iqr": 7.189599999435359e-05,
+                "ops": 14814.003544224268,
+                "total": 0.39374906199979876,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_logical_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_logical_types]",
+            "params": {
+                "fixture_name": "schema_with_logical_types"
+            },
+            "param": "schema_with_logical_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.0002447799999885092,
+                "max": 0.0005213329999946836,
+                "mean": 0.0002646539229642914,
+                "stddev": 1.734721227408452e-05,
+                "rounds": 2051,
+                "median": 0.0002609170000056338,
+                "iqr": 1.2795750006233675e-05,
+                "q1": 0.00025647224999048035,
+                "q3": 0.000269267999996714,
+                "iqr_outliers": 83,
+                "stddev_outliers": 156,
+                "outliers": "156;83",
+                "ld15iqr": 0.0002447799999885092,
+                "hd15iqr": 0.0002890509999957658,
+                "ops": 3778.5194672324033,
+                "total": 0.5428051959997617,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_logical_types_field_order]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_logical_types_field_order]",
+            "params": {
+                "fixture_name": "schema_with_logical_types_field_order"
+            },
+            "param": "schema_with_logical_types_field_order",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00024239000001102795,
+                "max": 0.0004344989999935933,
+                "mean": 0.00026309358954907687,
+                "stddev": 1.4353972159198872e-05,
+                "rounds": 2373,
+                "median": 0.0002599310000022115,
+                "iqr": 1.262625000464368e-05,
+                "q1": 0.0002552859999909174,
+                "q3": 0.00026791224999556107,
+                "iqr_outliers": 98,
+                "stddev_outliers": 326,
+                "outliers": "326;98",
+                "ld15iqr": 0.00024239000001102795,
+                "hd15iqr": 0.0002869699999905606,
+                "ops": 3800.928793871134,
+                "total": 0.6243210879999594,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_unknown_logical_types]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_unknown_logical_types]",
+            "params": {
+                "fixture_name": "schema_with_unknown_logical_types"
+            },
+            "param": "schema_with_unknown_logical_types",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00012172600000326383,
+                "max": 0.0004263590000022077,
+                "mean": 0.00013234942302477656,
+                "stddev": 1.2084402273148062e-05,
+                "rounds": 3683,
+                "median": 0.00012926600000184862,
+                "iqr": 5.187250000204813e-06,
+                "q1": 0.00012775599999770293,
+                "q3": 0.00013294324999790774,
+                "iqr_outliers": 390,
+                "stddev_outliers": 216,
+                "outliers": "216;390",
+                "ld15iqr": 0.00012172600000326383,
+                "hd15iqr": 0.00014072999999825697,
+                "ops": 7555.756399578669,
+                "total": 0.4874429250002521,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_pydantic_fields]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_pydantic_fields]",
+            "params": {
+                "fixture_name": "schema_with_pydantic_fields"
+            },
+            "param": "schema_with_pydantic_fields",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00014380399998970006,
+                "max": 0.0006238210000049094,
+                "mean": 0.000154748579130978,
+                "stddev": 1.3183507408494413e-05,
+                "rounds": 3728,
+                "median": 0.00015210600000159502,
+                "iqr": 5.731500003491874e-06,
+                "q1": 0.00015046999999412947,
+                "q3": 0.00015620149999762134,
+                "iqr_outliers": 278,
+                "stddev_outliers": 174,
+                "outliers": "174;278",
+                "ld15iqr": 0.00014380399998970006,
+                "hd15iqr": 0.0001648610000017925,
+                "ops": 6462.094874251528,
+                "total": 0.576902703000286,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_pydantic_constrained_fields]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_pydantic_constrained_fields]",
+            "params": {
+                "fixture_name": "schema_with_pydantic_constrained_fields"
+            },
+            "param": "schema_with_pydantic_constrained_fields",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 5.247699999699762e-05,
+                "max": 0.0015567390000086334,
+                "mean": 5.948149750150133e-05,
+                "stddev": 2.4823243409419745e-05,
+                "rounds": 6804,
+                "median": 5.763099999001042e-05,
+                "iqr": 2.474000005747712e-06,
+                "q1": 5.665199999782544e-05,
+                "q3": 5.9126000003573154e-05,
+                "iqr_outliers": 716,
+                "stddev_outliers": 74,
+                "outliers": "74;716",
+                "ld15iqr": 5.3178000001707915e-05,
+                "hd15iqr": 6.28429999949276e-05,
+                "ops": 16811.95064019294,
+                "total": 0.40471210900021504,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[schema_with_pydantic_logical_fields]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[schema_with_pydantic_logical_fields]",
+            "params": {
+                "fixture_name": "schema_with_pydantic_logical_fields"
+            },
+            "param": "schema_with_pydantic_logical_fields",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00017740499998808446,
+                "max": 0.0003853649999996378,
+                "mean": 0.00019324308866499842,
+                "stddev": 1.7792193660847878e-05,
+                "rounds": 2876,
+                "median": 0.00018862900000016225,
+                "iqr": 9.444999989227654e-06,
+                "q1": 0.0001858805000054531,
+                "q3": 0.00019532549999468074,
+                "iqr_outliers": 173,
+                "stddev_outliers": 167,
+                "outliers": "167;173",
+                "ld15iqr": 0.00017740499998808446,
+                "hd15iqr": 0.0002097409999919364,
+                "ops": 5174.829314250798,
+                "total": 0.5557671230005354,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[with_fields_with_metadata]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[with_fields_with_metadata]",
+            "params": {
+                "fixture_name": "with_fields_with_metadata"
+            },
+            "param": "with_fields_with_metadata",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 8.623499999771411e-05,
+                "max": 0.0006421139999872594,
+                "mean": 9.390557323219179e-05,
+                "stddev": 1.2567150319687038e-05,
+                "rounds": 4752,
+                "median": 9.16099999983544e-05,
+                "iqr": 3.6754999968025004e-06,
+                "q1": 9.045300000565248e-05,
+                "q3": 9.412850000245498e-05,
+                "iqr_outliers": 546,
+                "stddev_outliers": 182,
+                "outliers": "182;546",
+                "ld15iqr": 8.623499999771411e-05,
+                "hd15iqr": 9.965399999600777e-05,
+                "ops": 10648.995214878149,
+                "total": 0.4462392839993754,
+                "iterations": 1
+            }
+        },
+        {
+            "group": "model_rendering",
+            "name": "test_render_model[logical_types_not_nested]",
+            "fullname": "tests/model_generator/test_benchmark_model_generator.py::test_render_model[logical_types_not_nested]",
+            "params": {
+                "fixture_name": "logical_types_not_nested"
+            },
+            "param": "logical_types_not_nested",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "warmup": false
+            },
+            "stats": {
+                "min": 5.48080000015716e-05,
+                "max": 0.0003882230000016307,
+                "mean": 6.0551076630390107e-05,
+                "stddev": 8.739680681357205e-06,
+                "rounds": 5520,
+                "median": 5.897249999975429e-05,
+                "iqr": 2.5524999927029057e-06,
+                "q1": 5.792400000359521e-05,
+                "q3": 6.0476499996298116e-05,
+                "iqr_outliers": 575,
+                "stddev_outliers": 323,
+                "outliers": "323;575",
+                "ld15iqr": 5.48080000015716e-05,
+                "hd15iqr": 6.431900000336555e-05,
+                "ops": 16514.982980469547,
+                "total": 0.3342419429997534,
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-12-16T11:02:57.704332+00:00",
+    "version": "5.2.3"
+}
