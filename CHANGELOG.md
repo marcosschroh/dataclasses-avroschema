@@ -1,3 +1,9 @@
+## 0.71.7 (2026-12-16)
+
+### Fix
+
+- python3.14t classifier removed [skip ci] (#1000)
+
 ## 0.71.6 (2026-12-16)
 
 ### Fix
