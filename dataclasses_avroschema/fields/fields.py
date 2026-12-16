@@ -769,12 +769,8 @@ class DatetimeField(ImmutableField):
         Returns the number of milliseconds from the unix epoch,
         1 January 1970 00:00:00.000 UTC for a given datetime
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(milliseconds=1)
 
     def fake(self) -> datetime.datetime:
         return fake.date_time(tzinfo=datetime.timezone.utc)
@@ -800,12 +796,8 @@ class DatetimeMicroField(ImmutableField):
         Returns the number of milliseconds from the unix epoch,
         1 January 1970 00:00:00.000000 UTC for a given datetime
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(microseconds=1)
 
     def fake(self) -> datetime.datetime:
         datetime_object: datetime.datetime = fake.date_time(tzinfo=datetime.timezone.utc)

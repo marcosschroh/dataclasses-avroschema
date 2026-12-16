@@ -1,7 +1,9 @@
 import datetime
 import decimal
 import uuid
+from io import BytesIO
 
+import fastavro
 import pydantic
 import pytest
 
@@ -152,6 +154,30 @@ def test_logical_type_datetime_with_default() -> None:
 
     assert expected == field.to_dict()
     assert expected == field_with_default_factory.to_dict()
+
+
+@pytest.mark.parametrize(
+    ("python_type", "value", "expected"),
+    [
+        (datetime.datetime, datetime.datetime(1969, 12, 31, 23, 59, 59, 999999, tzinfo=datetime.timezone.utc), -1),
+        (
+            datetime.datetime,
+            datetime.datetime(1970, 1, 1, 0, 59, 59, 999999, tzinfo=datetime.timezone(datetime.timedelta(hours=1))),
+            -1,
+        ),
+        (
+            types.DateTimeMicro,
+            datetime.datetime(2500, 1, 1, 0, 0, 0, 1, tzinfo=datetime.timezone.utc),
+            16725225600000001,
+        ),
+    ],
+)
+def test_timestamp_default_matches_binary_encoding(python_type, value, expected):
+    field = AvroField("ts", python_type, default=value).to_dict()
+    buf = BytesIO()
+    fastavro.schemaless_writer(buf, field["type"], value)
+    buf.seek(0)
+    assert field["default"] == fastavro.schemaless_reader(buf, "long") == expected
 
 
 def test_logical_type_timedelta_with_default() -> None:
