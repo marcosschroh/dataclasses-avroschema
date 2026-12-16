@@ -125,3 +125,28 @@ def test_escaping_leaves_ordinary_values_untouched() -> None:
 
     for value in ("marcos", "some.name.space", "u00ffffffffffffx", "café", 10, True):
         assert escape_string(value) == str(value)
+
+
+def test_bytes_and_fixed_defaults_roundtrip_all_byte_values() -> None:
+    all_bytes = bytes(range(256))
+    fixed_bytes = b"\x00\x01\xfe\xff"
+    schema = {
+        "type": "record",
+        "name": "BinaryDefaults",
+        "fields": [
+            {"name": "raw", "type": "bytes", "default": all_bytes.decode("latin-1")},
+            {
+                "name": "token",
+                "type": {"type": "fixed", "name": "token", "size": 4},
+                "default": fixed_bytes.decode("latin-1"),
+            },
+        ],
+    }
+
+    source = render(schema, model_type=ModelType.DATACLASS.value)
+    namespace: typing.Dict[str, typing.Any] = {}
+    exec(source, namespace)
+    instance = namespace["BinaryDefaults"]()
+
+    assert instance.raw == all_bytes
+    assert instance.token == fixed_bytes

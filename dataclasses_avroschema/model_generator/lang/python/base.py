@@ -18,6 +18,7 @@ from . import (
     templates,
 )
 from .validations import (
+    escape_bytes,
     escape_docstring,
     escape_string,
     validate_aliases,
@@ -143,7 +144,7 @@ class FieldRepresentation:
             field_utils.BYTES,
             field_utils.FIXED,
         ):
-            default_repr = f'b"{escape_string(self.default)}"'
+            default_repr = f'b"{escape_bytes(self.default)}"'
         elif self.avro_type == field_utils.ENUM:
             enum_name = self.inner_name or self.type_hint
             # `casefy.uppercase` only case folds, so anything that is not a letter
