@@ -34,6 +34,7 @@ def test_logical_micro_types_schema(logical_types_micro_schemas):
     Test a schema with Logical Types
     """
     a_datetime = datetime.datetime(2019, 10, 12, 17, 57, 42, tzinfo=datetime.timezone.utc)
+    a_datetime_with_milliseconds = a_datetime.replace(microsecond=123000)
 
     @dataclasses.dataclass
     class LogicalTypesMicro(AvroModel):
@@ -47,6 +48,9 @@ def test_logical_micro_types_schema(logical_types_micro_schemas):
         meeting_time_micros: types.TimeMicro = a_datetime.time()
         meeting_datetime_micros: types.DateTimeMicro = a_datetime
         release_datetime: datetime.datetime = a_datetime
+        time_with_milliseconds: datetime.time = a_datetime_with_milliseconds.time()
+        datetime_with_milliseconds: datetime.datetime = a_datetime_with_milliseconds
+        local_datetime_with_milliseconds: types.LocalDateTime = a_datetime_with_milliseconds
 
     assert LogicalTypesMicro.avro_schema() == json.dumps(logical_types_micro_schemas)
 

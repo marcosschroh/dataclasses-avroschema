@@ -1067,3 +1067,39 @@ class LogicalTypesNotNestedWithNullDefault(AvroModel):
     model_generator = ModelGenerator()
     result = model_generator.render(schema=logical_types_not_nested_with_null_default)
     assert result.strip() == expected_result.strip()
+
+
+def test_logical_types_millis_defaults_keep_milliseconds() -> None:
+    schema = {
+        "type": "record",
+        "name": "Event",
+        "fields": [
+            {"name": "start_time", "type": {"type": "int", "logicalType": "time-millis"}, "default": 3600123},
+            {
+                "name": "created_at",
+                "type": {"type": "long", "logicalType": "timestamp-millis"},
+                "default": 1700000000123,
+            },
+            {
+                "name": "local_created_at",
+                "type": {"type": "long", "logicalType": "local-timestamp-millis"},
+                "default": 1700000000123,
+            },
+        ],
+    }
+    expected_result = """
+from dataclasses_avroschema import AvroModel
+from dataclasses_avroschema import types
+import dataclasses
+import datetime
+
+
+@dataclasses.dataclass
+class Event(AvroModel):
+    start_time: datetime.time = datetime.time(1, 0, 0, 123000)
+    created_at: datetime.datetime = datetime.datetime(2023, 11, 14, 22, 13, 20, 123000, tzinfo=datetime.timezone.utc)
+    local_created_at: types.LocalDateTime = datetime.datetime(2023, 11, 14, 22, 13, 20, 123000, tzinfo=None)
+"""
+    model_generator = ModelGenerator()
+    result = model_generator.render(schema=schema)
+    assert result.strip() == expected_result.strip()
