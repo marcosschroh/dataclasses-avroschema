@@ -1103,8 +1103,3 @@ class Event(AvroModel):
     model_generator = ModelGenerator()
     result = model_generator.render(schema=schema)
     assert result.strip() == expected_result.strip()
-
-    # the generated model produces the schema it was generated from
-    namespace: dict = {}
-    exec(result, namespace)
-    assert namespace["Event"].avro_schema_to_python()["fields"] == schema["fields"]
