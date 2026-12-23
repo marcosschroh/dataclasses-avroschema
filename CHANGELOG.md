@@ -1,3 +1,9 @@
+## 0.71.9 (2026-12-23)
+
+### Fix
+
+- keep milliseconds of time and timestamp defaults in the model generator (#1003)
+
 ## 0.71.8 (2026-12-16)
 
 ### Fix
