@@ -215,3 +215,72 @@ def test_float32_primitive_type():
     assert user.deserialize(avro_json, serialization_type="avro-json") == user
 
     assert user.to_dict() == empty_data
+
+
+def test_non_finite_float_serialization():
+    @dataclasses.dataclass
+    class Floats(AvroModel):
+        a_nan: float
+        an_inf: float
+        a_neg_inf: float
+        a_float32_nan: types.Float32
+        a_float32_inf: types.Float32
+        a_float32_neg_inf: types.Float32
+        a_finite: float = 1.5
+
+    user = Floats(
+        a_nan=float("nan"),
+        an_inf=float("inf"),
+        a_neg_inf=float("-inf"),
+        a_float32_nan=float("nan"),
+        a_float32_inf=float("inf"),
+        a_float32_neg_inf=float("-inf"),
+    )
+
+    avro_binary = user.serialize()
+    avro_json = user.serialize(serialization_type="avro-json")
+
+    assert json.loads(avro_json)["a_nan"] == "NaN"
+    assert json.loads(avro_json)["an_inf"] == "Infinity"
+    assert json.loads(avro_json)["a_neg_inf"] == "-Infinity"
+
+    for result in (
+        Floats.deserialize(avro_binary),
+        Floats.deserialize(avro_json, serialization_type="avro-json"),
+    ):
+        assert isinstance(result, Floats)
+        assert math.isnan(result.a_nan)
+        assert result.an_inf == float("inf")
+        assert result.a_neg_inf == float("-inf")
+        assert math.isnan(result.a_float32_nan)
+        assert result.a_float32_inf == float("inf")
+        assert result.a_float32_neg_inf == float("-inf")
+        assert result.a_finite == 1.5
+
+    for result_dict in (
+        Floats.deserialize(avro_binary, create_instance=False),
+        Floats.deserialize(avro_json, serialization_type="avro-json", create_instance=False),
+    ):
+        assert isinstance(result_dict, dict)
+        assert math.isnan(result_dict["a_nan"])
+        assert result_dict["an_inf"] == float("inf")
+        assert result_dict["a_neg_inf"] == float("-inf")
+
+
+def test_non_finite_float_defaults_serialization():
+    @dataclasses.dataclass
+    class Floats(AvroModel):
+        a_nan: float = float("nan")
+        an_inf: float = float("inf")
+        a_neg_inf: float = float("-inf")
+
+    avro_binary = Floats().serialize()
+    avro_json = Floats().serialize(serialization_type="avro-json")
+
+    for result in (
+        Floats.deserialize(avro_binary),
+        Floats.deserialize(avro_json, serialization_type="avro-json"),
+    ):
+        assert math.isnan(result.a_nan)
+        assert result.an_inf == float("inf")
+        assert result.a_neg_inf == float("-inf")

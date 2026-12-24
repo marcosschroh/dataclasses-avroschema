@@ -1,4 +1,9 @@
-from dataclasses_avroschema import ModelGenerator, ModelType, types
+import dataclasses
+import json
+import math
+import typing
+
+from dataclasses_avroschema import AvroModel, ModelGenerator, ModelType, types
 from dataclasses_avroschema.fields import field_utils
 from dataclasses_avroschema.model_generator.lang.python.avro_to_python_utils import (
     render_datetime,
@@ -114,6 +119,67 @@ class User(AvroModel):
     model_generator = ModelGenerator()
     result = model_generator.render(schema=schema_with_nulls)
     assert result.strip() == expected_result.strip()
+
+
+def test_model_generator_non_finite_float_defaults(schema_with_non_finite_float_defaults: types.JsonDict) -> None:
+    expected_result = """
+from dataclasses_avroschema import AvroModel
+from dataclasses_avroschema import types
+import dataclasses
+
+
+@dataclasses.dataclass
+class Floats(AvroModel):
+    a_nan: float = float("nan")
+    a_inf: float = float("inf")
+    a_neg_inf: float = float("-inf")
+    lower_nan: types.Float32 = float("nan")
+    mixed_nan: types.Float32 = float("nan")
+    mixed_inf: float = float("inf")
+    plus_inf: float = float("inf")
+    upper_neg_inf: float = float("-inf")
+    long_inf: float = float("inf")
+    mixed_long_inf: float = float("inf")
+    mixed_neg_long_inf: types.Float32 = float("-inf")
+    float_nan: float = float("nan")
+    float_inf: float = float("inf")
+    float_neg_inf: types.Float32 = float("-inf")
+    finite_string: float = 1.5
+    finite: float = 1.5
+    a_string: str = "NaN"
+"""
+    model_generator = ModelGenerator()
+    result = model_generator.render(schema=schema_with_non_finite_float_defaults)
+    assert result.strip() == expected_result.strip()
+
+    namespace: typing.Dict[str, typing.Any] = {}
+    exec(result, namespace)
+    instance = namespace["Floats"]()
+
+    assert math.isnan(instance.a_nan)
+    assert math.isnan(instance.mixed_nan)
+    assert math.isnan(instance.float_nan)
+    assert instance.mixed_long_inf == float("inf")
+    assert instance.mixed_neg_long_inf == float("-inf")
+    assert instance.finite == 1.5
+    assert instance.a_string == "NaN"
+
+
+def test_model_generator_non_finite_float_defaults_round_trip() -> None:
+    @dataclasses.dataclass
+    class Floats(AvroModel):
+        a_nan: float = float("nan")
+        an_inf: float = float("inf")
+        a_neg_inf: float = float("-inf")
+
+    result = ModelGenerator().render(schema=json.loads(Floats.avro_schema()))
+    namespace: typing.Dict[str, typing.Any] = {}
+    exec(result, namespace)
+    instance = namespace["Floats"]()
+
+    assert math.isnan(instance.a_nan)
+    assert instance.an_inf == float("inf")
+    assert instance.a_neg_inf == float("-inf")
 
 
 def test_model_generator_primitive_types_with_unions(

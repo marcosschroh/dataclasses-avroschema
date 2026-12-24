@@ -1395,3 +1395,30 @@ def logical_types_not_nested_with_null_default() -> JsonDict:
             }
         ],
     }
+
+
+@pytest.fixture
+def schema_with_non_finite_float_defaults() -> JsonDict:
+    return {
+        "type": "record",
+        "name": "Floats",
+        "fields": [
+            {"name": "a_nan", "type": "double", "default": "NaN"},
+            {"name": "a_inf", "type": "double", "default": "Infinity"},
+            {"name": "a_neg_inf", "type": "double", "default": "-Infinity"},
+            {"name": "lower_nan", "type": "float", "default": "nan"},
+            {"name": "mixed_nan", "type": "float", "default": "nAn"},
+            {"name": "mixed_inf", "type": "double", "default": "iNF"},
+            {"name": "plus_inf", "type": "double", "default": "+inf"},
+            {"name": "upper_neg_inf", "type": "double", "default": "-INF"},
+            {"name": "long_inf", "type": "double", "default": "infinity"},
+            {"name": "mixed_long_inf", "type": "double", "default": "inFINity"},
+            {"name": "mixed_neg_long_inf", "type": "float", "default": "-InFiNiTy"},
+            {"name": "float_nan", "type": "double", "default": float("nan")},
+            {"name": "float_inf", "type": "double", "default": float("inf")},
+            {"name": "float_neg_inf", "type": "float", "default": float("-inf")},
+            {"name": "finite_string", "type": "double", "default": "1.5"},
+            {"name": "finite", "type": "double", "default": 1.5},
+            {"name": "a_string", "type": "string", "default": "NaN"},
+        ],
+    }
