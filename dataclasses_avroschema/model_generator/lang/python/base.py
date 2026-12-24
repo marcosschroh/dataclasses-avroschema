@@ -26,18 +26,20 @@ from .validations import (
     validate_name,
 )
 
-NON_FINITE_FLOATS = {"NaN": "nan", "Infinity": "inf", "-Infinity": "-inf"}
-
 
 def non_finite_float(value: typing.Any) -> typing.Optional[str]:
     """
     Returns "nan", "inf" or "-inf" when the default is a non finite float, either the
-    float itself or the string used by the Avro JSON encoding ("NaN", "Infinity", "-Infinity")
+    float itself or its string form (case insensitive), like the "NaN", "Infinity" and
+    "-Infinity" used by the Avro JSON encoding
     """
     if isinstance(value, str):
-        return NON_FINITE_FLOATS.get(value)
+        try:
+            value = float(value)
+        except ValueError:
+            return None
     if isinstance(value, float) and not math.isfinite(value):
-        return str(value)
+        return repr(value)
     return None
 
 

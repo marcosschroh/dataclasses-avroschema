@@ -1,8 +1,32 @@
+import math
+import typing
+
 from dataclasses_avroschema import ModelGenerator, ModelType, types
 from dataclasses_avroschema.fields import field_utils
 from dataclasses_avroschema.model_generator.lang.python.avro_to_python_utils import (
     render_datetime,
 )
+
+
+def test_pydantic_non_finite_float_defaults(schema_with_non_finite_float_defaults: types.JsonDict) -> None:
+    for model_type in (ModelType.PYDANTIC.value, ModelType.AVRODANTIC.value):
+        result = ModelGenerator().render(schema=schema_with_non_finite_float_defaults, model_type=model_type)
+
+        assert 'a_nan: float = float("nan")' in result
+        assert 'mixed_inf: float = float("inf")' in result
+        assert 'mixed_neg_long_inf: types.Float32 = float("-inf")' in result
+        assert "finite_string: float = 1.5" in result
+        assert 'a_string: str = "NaN"' in result
+
+        namespace: typing.Dict[str, typing.Any] = {}
+        exec(result, namespace)
+        instance = namespace["Floats"]()
+
+        assert math.isnan(instance.a_nan)
+        assert math.isnan(instance.mixed_nan)
+        assert instance.plus_inf == float("inf")
+        assert instance.upper_neg_inf == float("-inf")
+        assert instance.finite_string == 1.5
 
 
 def test_pydantic_model(schema_one_to_many_map_relationship: types.JsonDict) -> None:
