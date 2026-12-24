@@ -130,6 +130,37 @@ def test_logical_local_timestamps(model_class: typing.Type[AvroModel], decorator
 
 
 @parametrize_base_model
+def test_to_json_preserves_datetime_and_time_microseconds(
+    model_class: typing.Type[AvroModel], decorator: typing.Callable
+):
+    @decorator
+    class LogicalTypes(model_class):
+        release_datetime: datetime.datetime
+        aware_datetime: datetime.datetime
+        release_datetime_micro: types.DateTimeMicro
+        meeting_time: datetime.time
+        meeting_time_micro: types.TimeMicro
+
+    value = LogicalTypes(
+        release_datetime=datetime.datetime(2026, 5, 11, 17, 33, 56, 123456),
+        aware_datetime=datetime.datetime(2026, 5, 11, 17, 33, 56, 123456, tzinfo=datetime.timezone.utc),
+        release_datetime_micro=datetime.datetime(2026, 5, 11, 17, 33, 56, 123456),
+        meeting_time=datetime.time(17, 33, 56, 123456),
+        meeting_time_micro=datetime.time(17, 33, 56, 123456),
+    )
+
+    payload = json.loads(value.to_json())
+
+    assert payload == {
+        "release_datetime": "2026-05-11T17:33:56.123456",
+        "aware_datetime": "2026-05-11T17:33:56.123456+0000",
+        "release_datetime_micro": "2026-05-11T17:33:56.123456",
+        "meeting_time": "17:33:56.123456",
+        "meeting_time_micro": "17:33:56.123456",
+    }
+
+
+@parametrize_base_model
 def test_logical_union(model_class: typing.Type[AvroModel], decorator: typing.Callable):
     if model_class is AvroRecord:
         pytest.skip(

@@ -12,8 +12,10 @@ from .protocol import ModelProtocol
 from .types import JsonDict, SerializationType
 
 DATETIME_STR_FORMAT = "%Y-%m-%dT%H:%M:%S%z"
+DATETIME_MICRO_STR_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 DATE_STR_FORMAT = "%Y-%m-%d"
 TIME_STR_FORMAT = "%H:%M:%S"
+TIME_MICRO_STR_FORMAT = "%H:%M:%S.%f"
 
 AVRO = "avro"
 AVRO_JSON = "avro-json"
@@ -185,7 +187,8 @@ def sanitize_union(*, union: typing.Tuple, context: JsonDict) -> typing.Optional
 
 
 def datetime_to_str(value: datetime.datetime) -> str:
-    return value.strftime(DATETIME_STR_FORMAT)
+    fmt = DATETIME_MICRO_STR_FORMAT if value.microsecond else DATETIME_STR_FORMAT
+    return value.strftime(fmt)
 
 
 def date_to_str(value: datetime.date) -> str:
@@ -193,7 +196,8 @@ def date_to_str(value: datetime.date) -> str:
 
 
 def time_to_str(value: datetime.time) -> str:
-    return value.strftime(TIME_STR_FORMAT)
+    fmt = TIME_MICRO_STR_FORMAT if value.microsecond else TIME_STR_FORMAT
+    return value.strftime(fmt)
 
 
 def decimal_to_str(value: decimal.Decimal, precision: int, scale: int = 0) -> str:
