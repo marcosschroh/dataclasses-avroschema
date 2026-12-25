@@ -478,6 +478,71 @@ def test_union_in_flat_array_deserialization(model_class: typing.Type[AvroModel]
 
 
 @parametrize_base_model
+def test_union_in_collections_keeps_the_record_type(
+    model_class: typing.Type[AvroModel], decorator: typing.Callable
+) -> None:
+    """
+    The records have the same fields, so only their name tells them apart.
+    """
+
+    @decorator
+    class Created(model_class):
+        id: int
+
+    @decorator
+    class Deleted(model_class):
+        id: int
+
+    @decorator
+    class Events(model_class):
+        array: typing.List[typing.Union[Created, Deleted]]
+        map: typing.Dict[str, typing.Union[Created, Deleted]]
+        optional_array: typing.Optional[typing.List[typing.Union[Created, Deleted]]] = None
+        array_of_maps: typing.Optional[typing.List[typing.Dict[str, typing.Union[Created, Deleted]]]] = None
+
+    events = Events(
+        array=[Created(id=1), Deleted(id=2)],
+        map={"first": Deleted(id=3)},
+        optional_array=[Deleted(id=4)],
+        array_of_maps=[{"second": Deleted(id=5)}],
+    )
+
+    assert Events.deserialize(events.serialize()) == events
+
+
+@parametrize_base_model
+def test_optional_record_with_other_name_in_array(
+    model_class: typing.Type[AvroModel], decorator: typing.Callable
+) -> None:
+    """
+    The name of the record in the schema is not the name of the class.
+    """
+
+    @decorator
+    class Renamed(model_class):
+        id: int
+
+        class Meta:
+            schema_name = "OtherName"
+
+    @decorator
+    class Aliased(model_class):
+        id: int
+
+    @decorator
+    class Container(model_class):
+        renamed: typing.List[typing.Optional[Renamed]]
+        aliased: typing.List[typing.Optional[Aliased]]
+
+        class Meta:
+            alias_nested_items = {"aliased": "Alias"}
+
+    container = Container(renamed=[Renamed(id=1), None], aliased=[Aliased(id=2), None])
+
+    assert Container.deserialize(container.serialize()) == container
+
+
+@parametrize_base_model
 def test_inheritance(model_class: typing.Type[AvroModel], decorator: typing.Callable) -> None:
     @decorator
     class A(model_class):

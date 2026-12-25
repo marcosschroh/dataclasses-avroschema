@@ -1,12 +1,13 @@
 import dataclasses
 import enum
 import typing
+from collections import abc
 from datetime import datetime, timezone
 from functools import lru_cache
 from types import UnionType
 
 import typing_extensions
-from typing_extensions import Annotated, get_origin
+from typing_extensions import Annotated, get_args, get_origin
 
 from .types import FieldInfo, JsonDict
 from .version import is_python_314_or_newer
@@ -141,6 +142,41 @@ def rebuild_annotation(a_type: typing.Type, field_info: FieldInfo) -> typing.Typ
     return Annotated[a_type, field_info]  # type: ignore[return-value]
 
 
+def get_items_type(a_type: typing.Any, collections: typing.Tuple[type, ...]) -> typing.Any:
+    """
+    Follow the collections that contain a value and return the annotated type of that value
+
+    Arguments:
+        a_type (typing.Any): annotation of the field
+        collections (typing.Tuple[type, ...]): `dict`, `list` or `tuple`, the outermost first
+
+    Returns:
+        typing.Any: `None` if the annotation does not describe the collections
+
+    Example:
+        get_items_type(typing.Optional[typing.List[int]], (list,)) # int
+    """
+    if is_annotated(a_type):
+        a_type = get_args(a_type)[0]
+
+    if not collections:
+        return a_type
+
+    if is_union(a_type):
+        # an avro union can have only one array and one map
+        for union_type in get_args(a_type):
+            items_type = get_items_type(union_type, collections)
+            if items_type is not None:
+                return items_type
+        return None
+
+    origin, args = get_origin(a_type), get_args(a_type)
+    is_map = collections[0] is dict
+    if not isinstance(origin, type) or not args or issubclass(origin, abc.Mapping) is not is_map:
+        return None
+    return get_items_type(args[1 if is_map else 0], collections[1:])
+
+
 def standardize_custom_type(
     *,
     field_name: str,
@@ -148,7 +184,7 @@ def standardize_custom_type(
     model: "ModelProtocol",
     base_class: typing.Type["ModelProtocol"],
     include_type: bool = True,
-    inside_collection: bool = False,
+    collections: typing.Tuple[type, ...] = (),
 ) -> typing.Any:
     if isinstance(value, dict):
         return {
@@ -158,7 +194,7 @@ def standardize_custom_type(
                 model=model,
                 base_class=base_class,
                 include_type=include_type,
-                inside_collection=True,
+                collections=(*collections, dict),
             )
             for k, v in value.items()
         }
@@ -170,7 +206,7 @@ def standardize_custom_type(
                 model=model,
                 base_class=base_class,
                 include_type=include_type,
-                inside_collection=True,
+                collections=(*collections, list),
             )
             for v in value
         ]
@@ -182,7 +218,7 @@ def standardize_custom_type(
                 model=model,
                 base_class=base_class,
                 include_type=include_type,
-                inside_collection=True,
+                collections=(*collections, tuple),
             )
             for v in value
         )
@@ -208,9 +244,20 @@ def standardize_custom_type(
         if model.__class__.mro()[1] != base_class or field_name not in annotations:
             annotations.update(typing.get_type_hints(model.__class__))
 
-        if is_union(annotations[field_name]) and include_type and not inside_collection:
-            return (value.get_fullname(), asdict)
-        return asdict
+        value_type = get_items_type(annotations[field_name], collections)
+        if not include_type or not is_union(value_type):
+            return asdict
+
+        if collections:
+            # `get_fullname` is based on the class name, so inside a collection it is used
+            # only if the schema has a record with that name. Otherwise fastavro picks the record.
+            model_metadata = SchemaMetadata.create(getattr(model, "Meta", type))
+            value_metadata = SchemaMetadata.create(getattr(value, "Meta", type))
+            has_other_name = model_metadata.get_alias_nested_items(field_name) or value_metadata.schema_name
+            if type(value) not in get_args(value_type) or has_other_name:
+                return asdict
+
+        return (value.get_fullname(), asdict)
 
     return value
 
