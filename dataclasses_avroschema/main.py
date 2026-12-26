@@ -49,17 +49,18 @@ class AvroModel:
         cls.generate_schema()
         assert cls._parser
         metadata = cls._parser.metadata
+        name = cls._parser.get_schema_name()
 
         if metadata.namespace:
             # if the current record has a namespace we use it
-            return f"{metadata.namespace}.{cls.__name__}"
+            return f"{metadata.namespace}.{name}"
         elif cls._parent is not None:
             # if the record has a parent then we try to use the parent namespace
             assert cls._parent._parser
             parent_metadata = cls._parent._parser.metadata
             if parent_metadata.namespace:
-                return f"{parent_metadata.namespace}.{cls.__name__}"
-        return cls.__name__
+                return f"{parent_metadata.namespace}.{name}"
+        return name
 
     @classmethod
     def generate_schema(
@@ -84,9 +85,9 @@ class AvroModel:
         Returns:
             Dict[str, Any] with the necesary context for the serialization/deserialization process
             It contains at least all the AvroModel defined by the end users represented by
-            AvroModel.__name__: AvroModel entries
+            their name in the schema: AvroModel entries
         """
-        return {user_type.model.__name__: user_type.model for user_type in cls._user_defined_types}
+        return {user_type.name: user_type.model for user_type in cls._user_defined_types}
 
     @classmethod
     def _generate_parser(cls: Type["AvroModel"]) -> Parser:
