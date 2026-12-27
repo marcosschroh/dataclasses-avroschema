@@ -225,7 +225,8 @@ class BaseListField(ContainerField):
             self.internal_field = UnionField(
                 self.name,
                 items_type,
-                default=self.default,
+                # the default belongs to the list, not to its items. Only `None` makes the items nullable
+                default=None if self.default is None else dataclasses.MISSING,
                 default_factory=self.default_factory,
                 model_metadata=self.model_metadata,
                 parent=self.parent,
@@ -323,6 +324,23 @@ class UnionField(Field):
     internal_fields: typing.List[FieldProtocol] = dataclasses.field(default_factory=list)
     elements: typing.Tuple = dataclasses.field(default_factory=tuple)
 
+    def get_default_type(self) -> typing.Any:
+        """
+        Get the element of the union that the default value belongs to. The type of the value is
+        not enough to generate the schema: it does not include the `typing.Annotated` information
+        (`types.DateTimeMicro`, `types.condecimal`, etc) nor the type of the items of a container
+        """
+        for element in self.elements:
+            a_type = get_args(element)[0] if utils.is_annotated(element) else element
+            origin = get_origin(a_type)
+
+            if isinstance(self.default, (list, tuple, dict)):
+                if inspect.isclass(origin) and isinstance(self.default, origin):
+                    return element
+            elif type(self.default) is (bytes if a_type is types.Fixed else a_type):
+                return element
+        return type(self.default)
+
     def generate_unions_type(self) -> typing.List:
         """
         Generate union.
@@ -346,7 +364,7 @@ class UnionField(Field):
         if self.default is None and self.default_factory is dataclasses.MISSING:
             unions.insert(0, field_utils.NULL)
         elif self.default is not dataclasses.MISSING:
-            default_type = type(self.default)
+            default_type = self.get_default_type()
             default_field = AvroField(
                 name,
                 default_type,
@@ -357,6 +375,10 @@ class UnionField(Field):
             self.internal_fields.append(default_field)
 
         for element in self.elements:
+            if element is default_type:
+                # it is already at the front of the list
+                continue
+
             # create the field and get the avro type
             field = AvroField(name, element, model_metadata=self.model_metadata, parent=self.parent)
             avro_type = field.get_avro_type()
@@ -377,7 +399,7 @@ class UnionField(Field):
 
     def validate_default(self, default):
         first_type = self.internal_fields[0]
-        first_type.validate_default(default)
+        first_type.validate_default(list(default) if isinstance(default, tuple) else default)
 
     def fake(self) -> typing.Any:
         # get a random internal field and return a fake value
