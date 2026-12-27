@@ -386,6 +386,72 @@ class User(AvroModel):
     assert result.strip() == expected_result.strip()
 
 
+def test_reused_enum_with_default() -> None:
+    """The default is an enum member when the reference is optional, namespaced or not in pascal case"""
+    schema = {
+        "type": "record",
+        "name": "Event",
+        "fields": [
+            {"name": "color", "type": {"type": "enum", "name": "Color", "symbols": ["RED", "blue"]}},
+            {"name": "optional_color", "type": ["Color", "null"], "default": "blue"},
+            {"name": "union_color", "type": ["Color", "string", "null"], "default": "RED"},
+            {
+                "name": "size",
+                "type": {"type": "enum", "name": "my_size", "namespace": "shop", "symbols": ["BIG", "SMALL"]},
+                "default": "BIG",
+            },
+            {"name": "other_size", "type": "shop.my_size", "default": "SMALL"},
+        ],
+    }
+    expected_result = """
+@dataclasses.dataclass
+class Event(AvroModel):
+    color: Color
+    optional_color: typing.Optional[Color] = Color.BLUE
+    union_color: typing.Union[Color, str, None] = Color.RED
+    size: MySize = MySize.BIG
+    other_size: MySize = MySize.SMALL
+"""
+    model_generator = ModelGenerator()
+    result = model_generator.render(schema=schema)
+    assert expected_result.strip() in result
+
+
+def test_optional_record_with_default() -> None:
+    schema = {
+        "type": "record",
+        "name": "User",
+        "fields": [
+            {
+                "name": "address",
+                "type": [
+                    {"type": "record", "name": "Address", "fields": [{"name": "street", "type": "string"}]},
+                    "null",
+                ],
+                "default": {"street": "test"},
+            },
+        ],
+    }
+    expected_result = """
+from dataclasses_avroschema import AvroModel
+import dataclasses
+import typing
+
+
+@dataclasses.dataclass
+class Address(AvroModel):
+    street: str
+
+
+@dataclasses.dataclass
+class User(AvroModel):
+    address: typing.Optional[Address] = dataclasses.field(default_factory=lambda: Address(**{'street': 'test'}))
+"""
+    model_generator = ModelGenerator()
+    result = model_generator.render(schema=schema)
+    assert result.strip() == expected_result.strip()
+
+
 def test_enum_types_with_no_pascal_case(schema_with_enum_types_no_pascal_case) -> None:
     expected_result = f'''
 from dataclasses_avroschema import AvroModel
