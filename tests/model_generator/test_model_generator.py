@@ -1103,3 +1103,41 @@ class Event(AvroModel):
     model_generator = ModelGenerator()
     result = model_generator.render(schema=schema)
     assert result.strip() == expected_result.strip()
+
+
+def test_logical_types_defaults_import_datetime() -> None:
+    """The defaults are `datetime` objects, even when all the type hints come from `types`"""
+    schema = {
+        "type": "record",
+        "name": "Event",
+        "fields": [
+            {"name": "start_time", "type": {"type": "long", "logicalType": "time-micros"}, "default": 3600000123},
+            {
+                "name": "created_at",
+                "type": [{"type": "long", "logicalType": "timestamp-micros"}, "null"],
+                "default": 1700000000123456,
+            },
+            {
+                "name": "local_created_at",
+                "type": {"type": "long", "logicalType": "local-timestamp-millis"},
+                "default": 1700000000123,
+            },
+        ],
+    }
+    expected_result = """
+from dataclasses_avroschema import AvroModel
+from dataclasses_avroschema import types
+import dataclasses
+import datetime
+import typing
+
+
+@dataclasses.dataclass
+class Event(AvroModel):
+    start_time: types.TimeMicro = datetime.time(1, 0, 0, 123)
+    created_at: typing.Optional[types.DateTimeMicro] = datetime.datetime(2023, 11, 14, 22, 13, 20, 123456, tzinfo=datetime.timezone.utc)
+    local_created_at: types.LocalDateTime = datetime.datetime(2023, 11, 14, 22, 13, 20, 123000, tzinfo=None)
+"""
+    model_generator = ModelGenerator()
+    result = model_generator.render(schema=schema)
+    assert result.strip() == expected_result.strip()
