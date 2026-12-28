@@ -318,3 +318,16 @@ def test_float32_primitive_type():
     assert user.deserialize(avro_json, serialization_type="avro-json") == user
 
     assert user.to_dict() == data
+
+
+def test_pydantic_model_with_field_alias_roundtrip():
+    class User(AvroBaseModel):
+        schema_: str = Field(alias="schema")
+
+    user = User(schema="foo")
+
+    payload = user.serialize()
+    avro_json = user.serialize(serialization_type="avro-json")
+
+    assert user.deserialize(payload) == user
+    assert user.deserialize(avro_json, serialization_type="avro-json") == user
