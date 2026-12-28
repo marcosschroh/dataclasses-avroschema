@@ -18,7 +18,7 @@ except ImportError as ex:  # pragma: no cover
 class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
     # Deserialized payloads use the python field names, so models that declare a
     # pydantic field alias must also accept those names when validating.
-    model_config = ConfigDict(populate_by_name=True)
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
 
     @classmethod
     def json_schema(cls: Type["AvroBaseModel"], *args: Any, **kwargs: Any) -> str:
