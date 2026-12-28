@@ -1,3 +1,9 @@
+## 0.71.13 (2026-12-28)
+
+### Fix
+
+- keep the array of a list of self references in the schema (#1009)
+
 ## 0.71.12 (2026-12-28)
 
 ### Fix
