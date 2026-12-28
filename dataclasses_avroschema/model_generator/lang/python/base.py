@@ -622,6 +622,11 @@ class BaseGenerator:
         else:
             # add the logical type import
             self.imports.add(self.logical_types_imports[logical_type])
+
+            if logical_type in avro_to_python_utils.LOGICAL_TYPES_TO_PYTHON:
+                # the default value is rendered as a `datetime` object
+                self.imports.add("import datetime")
+
             type_hint = self.avro_type_to_lang[logical_type]
 
         return type_hint
