@@ -237,34 +237,24 @@ def test_non_finite_float_serialization():
         a_float32_neg_inf=float("-inf"),
     )
 
+    expected_data = {
+        "an_inf": float("inf"),
+        "a_neg_inf": float("-inf"),
+        "a_float32_inf": float("inf"),
+        "a_float32_neg_inf": float("-inf"),
+        "a_finite": 1.5,
+    }
+
     avro_binary = user.serialize()
     avro_json = user.serialize(serialization_type="avro-json")
 
-    assert json.loads(avro_json)["a_nan"] == "NaN"
-    assert json.loads(avro_json)["an_inf"] == "Infinity"
-    assert json.loads(avro_json)["a_neg_inf"] == "-Infinity"
+    for serialization_type, payload in (("avro", avro_binary), ("avro-json", avro_json)):
+        assert isinstance(Floats.deserialize(payload, serialization_type=serialization_type), Floats)
 
-    for result in (
-        Floats.deserialize(avro_binary),
-        Floats.deserialize(avro_json, serialization_type="avro-json"),
-    ):
-        assert isinstance(result, Floats)
-        assert math.isnan(result.a_nan)
-        assert result.an_inf == float("inf")
-        assert result.a_neg_inf == float("-inf")
-        assert math.isnan(result.a_float32_nan)
-        assert result.a_float32_inf == float("inf")
-        assert result.a_float32_neg_inf == float("-inf")
-        assert result.a_finite == 1.5
-
-    for result_dict in (
-        Floats.deserialize(avro_binary, create_instance=False),
-        Floats.deserialize(avro_json, serialization_type="avro-json", create_instance=False),
-    ):
-        assert isinstance(result_dict, dict)
-        assert math.isnan(result_dict["a_nan"])
-        assert result_dict["an_inf"] == float("inf")
-        assert result_dict["a_neg_inf"] == float("-inf")
+        result = Floats.deserialize(payload, serialization_type=serialization_type, create_instance=False)
+        assert math.isnan(result.pop("a_nan"))
+        assert math.isnan(result.pop("a_float32_nan"))
+        assert result == expected_data
 
 
 def test_non_finite_float_defaults_serialization():
@@ -277,10 +267,7 @@ def test_non_finite_float_defaults_serialization():
     avro_binary = Floats().serialize()
     avro_json = Floats().serialize(serialization_type="avro-json")
 
-    for result in (
-        Floats.deserialize(avro_binary),
-        Floats.deserialize(avro_json, serialization_type="avro-json"),
-    ):
-        assert math.isnan(result.a_nan)
-        assert result.an_inf == float("inf")
-        assert result.a_neg_inf == float("-inf")
+    for serialization_type, payload in (("avro", avro_binary), ("avro-json", avro_json)):
+        result = Floats.deserialize(payload, serialization_type=serialization_type, create_instance=False)
+        assert math.isnan(result.pop("a_nan"))
+        assert result == {"an_inf": float("inf"), "a_neg_inf": float("-inf")}

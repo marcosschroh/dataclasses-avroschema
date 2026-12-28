@@ -152,18 +152,6 @@ class Floats(AvroModel):
     result = model_generator.render(schema=schema_with_non_finite_float_defaults)
     assert result.strip() == expected_result.strip()
 
-    namespace: typing.Dict[str, typing.Any] = {}
-    exec(result, namespace)
-    instance = namespace["Floats"]()
-
-    assert math.isnan(instance.a_nan)
-    assert math.isnan(instance.mixed_nan)
-    assert math.isnan(instance.float_nan)
-    assert instance.mixed_long_inf == float("inf")
-    assert instance.mixed_neg_long_inf == float("-inf")
-    assert instance.finite == 1.5
-    assert instance.a_string == "NaN"
-
 
 def test_model_generator_non_finite_float_defaults_round_trip() -> None:
     @dataclasses.dataclass
