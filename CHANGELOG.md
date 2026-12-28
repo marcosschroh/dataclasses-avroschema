@@ -1,3 +1,9 @@
+## 0.71.14 (2026-12-28)
+
+### Fix
+
+- accept python field names when deserializing models with aliases (#1012)
+
 ## 0.71.13 (2026-12-28)
 
 ### Fix
