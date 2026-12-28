@@ -559,7 +559,7 @@ class BaseGenerator:
             if name:
                 self.type_hint_clashes[name] = type_hint
 
-        field_representation = self.field_representation_class(
+        return self.field_representation_class(
             name=name,
             avro_type=avro_type,
             type_hint=type_hint,
@@ -568,15 +568,6 @@ class BaseGenerator:
             metadata=field_metadata,
             children=children or [],
         )
-
-        if (
-            field_representation.default not in (dataclasses.MISSING, None)
-            and field_representation.avro_type in avro_to_python_utils.LOGICAL_TYPES_TO_PYTHON
-        ):
-            # the default is rendered as a `datetime` object, even when the type hint does not use the module
-            self.imports.add("import datetime")
-
-        return field_representation
 
     @staticmethod
     def generate_field_name(field: JsonDict) -> str:
@@ -631,6 +622,11 @@ class BaseGenerator:
         else:
             # add the logical type import
             self.imports.add(self.logical_types_imports[logical_type])
+
+            if logical_type in avro_to_python_utils.LOGICAL_TYPES_TO_PYTHON:
+                # the default value is rendered as a `datetime` object
+                self.imports.add("import datetime")
+
             type_hint = self.avro_type_to_lang[logical_type]
 
         return type_hint
