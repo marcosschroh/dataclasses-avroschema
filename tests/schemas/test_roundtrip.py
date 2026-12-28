@@ -10,12 +10,6 @@ from dataclasses_avroschema import AvroModel, BaseClassEnum, ModelGenerator
 here = Path(__file__).parent.absolute()
 
 marks = {
-    "user_self_reference_one_to_many": [
-        pytest.mark.xfail(
-            raises=AssertionError,
-            reason="schema generator does not handle self references correctly",
-        )
-    ],
     "user_self_reference_one_to_one": [
         pytest.mark.xfail(
             raises=ValueError,
