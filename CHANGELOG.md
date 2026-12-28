@@ -1,3 +1,9 @@
+## 0.71.11 (2026-12-28)
+
+### Fix
+
+- serialize optional and union records that have a schema_name (#1006)
+
 ## 0.71.10 (2026-12-28)
 
 ### Fix
