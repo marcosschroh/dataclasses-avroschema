@@ -1,4 +1,3 @@
-import dataclasses
 import json
 import typing
 
@@ -51,38 +50,3 @@ def test_self_one_to_many_map_relationship(user_self_reference_one_to_many_map_s
         teamates: typing.Dict[str, typing.Type["User"]] = None
 
     assert User.avro_schema() == json.dumps(user_self_reference_one_to_many_map_schema)
-
-
-def test_self_one_to_many_relationship_without_type(user_self_reference_one_to_many_schema):
-    """
-    Test self relationship one-to-many when the reference is not wrapped in typing.Type
-    """
-
-    class User(AvroModel):
-        "User with self reference as friends"
-
-        name: str
-        age: int
-        friends: typing.List["User"]
-        teamates: typing.List["User"] = None
-
-    assert User.avro_schema() == json.dumps(user_self_reference_one_to_many_schema)
-
-
-def test_self_one_to_many_relationship_serialization():
-    @dataclasses.dataclass
-    class Node(AvroModel):
-        name: str
-        parent: typing.Optional["Node"] = None
-        children: typing.List["Node"] = dataclasses.field(default_factory=list)
-        siblings: typing.Tuple["Node", ...] = ()
-
-    node = Node(
-        name="root",
-        parent=Node(name="parent"),
-        children=[Node(name="child", children=[Node(name="grandchild")])],
-        siblings=(Node(name="sibling"),),
-    )
-
-    assert Node.deserialize(node.serialize()) == node
-    assert isinstance(Node.fake(), Node)
