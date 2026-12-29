@@ -10,12 +10,16 @@ from dataclasses_avroschema.utils import standardize_custom_type
 from .parser import PydanticParser
 
 try:
-    from pydantic import BaseModel  # pragma: no cover
+    from pydantic import BaseModel, ConfigDict  # pragma: no cover
 except ImportError as ex:  # pragma: no cover
     raise Exception("pydantic must be installed in order to use AvroBaseModel") from ex  # pragma: no cover
 
 
 class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
+    # Deserialized payloads use the python field names, so models that declare a
+    # pydantic field alias must also accept those names when validating.
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
+
     @classmethod
     def json_schema(cls: Type["AvroBaseModel"], *args: Any, **kwargs: Any) -> str:
         return json.dumps(cls.model_json_schema(*args, **kwargs))

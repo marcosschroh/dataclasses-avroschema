@@ -1,3 +1,33 @@
+## 0.71.14 (2026-12-28)
+
+### Fix
+
+- accept python field names when deserializing models with aliases (#1012)
+
+## 0.71.13 (2026-12-28)
+
+### Fix
+
+- keep the array of a list of self references in the schema (#1009)
+
+## 0.71.12 (2026-12-28)
+
+### Fix
+
+- import datetime for the defaults of micros and local timestamps in the model generator (#1010)
+
+## 0.71.11 (2026-12-28)
+
+### Fix
+
+- serialize optional and union records that have a schema_name (#1006)
+
+## 0.71.10 (2026-12-28)
+
+### Fix
+
+- keep microseconds of datetime and time values in to_json (#1004)
+
 ## 0.71.9 (2026-12-23)
 
 ### Fix
