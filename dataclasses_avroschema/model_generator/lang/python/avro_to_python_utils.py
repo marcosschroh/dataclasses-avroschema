@@ -61,8 +61,13 @@ LOGICAL_TYPE_TEMPLATES = {
     field_utils.DATE: lambda date_obj: templates.date_template.safe_substitute(
         year=date_obj.year, month=date_obj.month, day=date_obj.day
     ),
-    field_utils.TIME_MILLIS: lambda time_obj: templates.time_template.safe_substitute(
-        hour=time_obj.hour, minute=time_obj.minute, second=time_obj.second
+    field_utils.TIME_MILLIS: lambda time_obj: (
+        templates.time_micros_template if time_obj.microsecond else templates.time_template
+    ).safe_substitute(
+        hour=time_obj.hour,
+        minute=time_obj.minute,
+        second=time_obj.second,
+        microsecond=time_obj.microsecond,
     ),
     field_utils.TIME_MICROS: lambda time_obj: templates.time_micros_template.safe_substitute(
         hour=time_obj.hour,
@@ -70,13 +75,16 @@ LOGICAL_TYPE_TEMPLATES = {
         second=time_obj.second,
         microsecond=time_obj.microsecond,
     ),
-    field_utils.TIMESTAMP_MILLIS: lambda datetime_obj: templates.datetime_template.safe_substitute(
+    field_utils.TIMESTAMP_MILLIS: lambda datetime_obj: (
+        templates.datetime_micros_template if datetime_obj.microsecond else templates.datetime_template
+    ).safe_substitute(
         year=datetime_obj.year,
         month=datetime_obj.month,
         day=datetime_obj.day,
         hour=datetime_obj.hour,
         minute=datetime_obj.minute,
         second=datetime_obj.second,
+        microsecond=datetime_obj.microsecond,
         tzinfo="datetime.timezone.utc",
     ),
     field_utils.TIMESTAMP_MICROS: lambda datetime_obj: templates.datetime_micros_template.safe_substitute(
@@ -89,13 +97,16 @@ LOGICAL_TYPE_TEMPLATES = {
         microsecond=datetime_obj.microsecond,
         tzinfo="datetime.timezone.utc",
     ),
-    field_utils.LOCAL_TIMESTAMP_MILLIS: lambda datetime_obj: templates.datetime_template.safe_substitute(
+    field_utils.LOCAL_TIMESTAMP_MILLIS: lambda datetime_obj: (
+        templates.datetime_micros_template if datetime_obj.microsecond else templates.datetime_template
+    ).safe_substitute(
         year=datetime_obj.year,
         month=datetime_obj.month,
         day=datetime_obj.day,
         hour=datetime_obj.hour,
         minute=datetime_obj.minute,
         second=datetime_obj.second,
+        microsecond=datetime_obj.microsecond,
         tzinfo=None,
     ),
     field_utils.LOCAL_TIMESTAMP_MICROS: lambda datetime_obj: templates.datetime_micros_template.safe_substitute(
