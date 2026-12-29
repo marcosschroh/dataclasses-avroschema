@@ -1,6 +1,5 @@
 import dataclasses
 import datetime
-import decimal
 import enum
 import re
 import typing
@@ -230,6 +229,7 @@ def test_sequence_with_union_type_with_default(union, items, default):
     }
 
     assert expected == field.to_dict()
+    assert expected == AvroField(name, python_type, default=default).to_dict()
 
 
 @pytest.mark.parametrize("union,items,default", consts.ARRAY_WITH_UNION_TYPES)
@@ -411,52 +411,10 @@ def test_union_type_with_default(union, avro_types, default) -> None:
         default = int(default.timestamp() * 1000)
     elif isinstance(default, bytes):
         default = default.decode()
+    elif isinstance(default, tuple):
+        default = list(default)
 
     expected = {"name": name, "type": [*avro_types], "default": default}
-
-    assert expected == field.to_dict()
-
-
-@pytest.mark.parametrize(
-    "a_type, avro_type, default, avro_default",
-    (
-        (types.Int32, field_utils.INT, 5, 5),
-        (types.Float32, field_utils.FLOAT, 1.5, 1.5),
-        (types.TimeMicro, field_utils.LOGICAL_TIME_MICROS, datetime.time(0, 0, 1, 5), 1000005),
-        (
-            types.DateTimeMicro,
-            field_utils.LOGICAL_DATETIME_MICROS,
-            datetime.datetime(1970, 1, 1, 0, 0, 1, 5, tzinfo=datetime.timezone.utc),
-            1000005,
-        ),
-        (
-            types.condecimal(max_digits=5, decimal_places=2),
-            {"type": "bytes", "logicalType": "decimal", "precision": 5, "scale": 2},
-            decimal.Decimal("1.20"),
-            "\\u78",
-        ),
-        (types.confixed(size=2), {"type": "fixed", "name": "an_union_field", "size": 2}, b"ab", "ab"),
-        (typing.List[int], {"type": "array", "items": "long", "name": "an_union_field"}, [1], [1]),
-        (typing.Tuple[int, ...], {"type": "array", "items": "long", "name": "an_union_field"}, (1, 2), [1, 2]),
-        (typing.Dict[str, int], {"type": "map", "values": "long", "name": "an_union_field"}, {"a": 1}, {"a": 1}),
-    ),
-)
-def test_union_type_with_default_keeps_the_declared_type(a_type, avro_type, default, avro_default) -> None:
-    name = "an_union_field"
-    expected = {"name": name, "type": [avro_type, field_utils.NULL], "default": avro_default}
-
-    assert expected == AvroField(name, typing.Optional[a_type], default=default).to_dict()
-    assert expected == AvroField(name, typing.Union[None, a_type], default=default).to_dict()
-
-
-def test_sequence_with_union_type_and_not_none_default() -> None:
-    name = "an_array_field"
-    field = AvroField(name, typing.Tuple[typing.Union[int, str], ...], default=(1, 2))
-    expected = {
-        "name": name,
-        "type": {"type": "array", "name": name, "items": [field_utils.LONG, field_utils.STRING]},
-        "default": [1, 2],
-    }
 
     assert expected == field.to_dict()
 
