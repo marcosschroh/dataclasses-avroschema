@@ -408,7 +408,8 @@ def schema_with_enum_types_no_pascal_case() -> Dict:
                     "aliases": ["Color", "My favorite color"],
                 },
             },
-            {"name": "primary_color", "type": "some.name.space.my_favorite_color"},
+            {"name": "primary_color", "type": "some.name.space.my_favorite_color", "default": "Yellow"},
+            {"name": "optional_color", "type": ["some.name.space.my_favorite_color", "null"], "default": "Blue"},
             {
                 "name": "superheros",
                 "type": {"type": "enum", "name": "super_heros", "symbols": ["batman", "superman", "spiderman"]},
@@ -497,6 +498,14 @@ def schema_one_to_one_relationship() -> JsonDict:
                 "name": "optional_address",
                 "type": ["null", "Address"],
                 "default": None,
+            },
+            {
+                "name": "work_address",
+                "type": [
+                    {"type": "record", "name": "WorkAddress", "fields": [{"name": "street", "type": "string"}]},
+                    "null",
+                ],
+                "default": {"street": "Main Street"},
             },
         ],
     }
