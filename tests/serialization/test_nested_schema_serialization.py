@@ -7,6 +7,7 @@ import pytest
 from dataclasses_avroschema import AvroModel
 from dataclasses_avroschema.faust import AvroRecord
 from dataclasses_avroschema.pydantic import AvroBaseModel
+from dataclasses_avroschema.types import SerializationType
 
 
 def get_parametrize():
@@ -404,6 +405,61 @@ def test_nested_union_records_serialize(model_class: typing.Type[AvroModel], dec
 
     instance = Outer(middle=Middle(child=InnerB(b=42)))
     assert Outer.deserialize(instance.serialize()) == instance
+
+
+@pytest.mark.parametrize("namespace", [None, "my.namespace"])
+@pytest.mark.parametrize("serialization_type", ["avro", "avro-json"])
+@parametrize_base_model
+def test_optional_record_with_schema_name(
+    model_class: typing.Type[AvroModel],
+    decorator: typing.Callable,
+    serialization_type: SerializationType,
+    namespace: typing.Optional[str],
+) -> None:
+    @decorator
+    class Address(model_class):
+        street: str
+
+        class Meta:
+            schema_name = "PostalAddress"
+
+    Address.Meta.namespace = namespace
+
+    @decorator
+    class User(model_class):
+        address: typing.Optional[Address] = None
+
+    user = User(address=Address(street="test"))
+
+    event = user.serialize(serialization_type=serialization_type)
+    assert User.deserialize(event, serialization_type=serialization_type) == user
+
+
+@parametrize_base_model
+def test_union_of_similar_records_with_schema_name(
+    model_class: typing.Type[AvroModel], decorator: typing.Callable
+) -> None:
+    @decorator
+    class Cat(model_class):
+        name: str
+
+    @decorator
+    class Dog(model_class):
+        name: str
+
+        class Meta:
+            schema_name = "Doggy"
+
+    @decorator
+    class Owner(model_class):
+        pet: typing.Union[Cat, Dog]
+
+    owner = Owner(pet=Dog(name="Rex"))
+
+    # both records have the same fields, so only the record name tells them apart
+    result = Owner.deserialize(owner.serialize())
+    assert isinstance(result.pet, Dog)
+    assert result == owner
 
 
 @parametrize_base_model

@@ -575,9 +575,9 @@ class SelfReferenceField(Field):
         return dataclasses.MISSING
 
     def fake(self) -> typing.Any:
-        if getattr(self.type, "__args__", None):
-            # It means that self.type is `typing.Type['AType']`, and the argument is a string
-            # then we return None
+        if getattr(self.type, "__args__", None) or isinstance(self.type, typing.ForwardRef):
+            # It means that self.type is `typing.Type['AType']` or `ForwardRef('AType')`,
+            # and the argument is a string then we return None
             return None
         return self.type.fake()
 

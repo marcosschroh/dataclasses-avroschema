@@ -94,7 +94,7 @@ def test_self_one_to_many_relationship(model_class: typing.Type[AvroModel], deco
 
         name: str
         age: int
-        friends: typing.Optional[typing.List[typing.Type["User"]]] = None
+        friends: typing.Optional[typing.List["User"]] = None
 
     data_friend = {"name": "john", "age": 20, "friends": []}
     friend = User.parse_obj(data_friend)
