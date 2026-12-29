@@ -178,7 +178,7 @@ def standardize_custom_type(
             for v in value
         ]
     elif isinstance(value, tuple):
-        return tuple(
+        items = tuple(
             standardize_custom_type(
                 field_name=field_name,
                 value=v,
@@ -189,6 +189,8 @@ def standardize_custom_type(
             )
             for v in value
         )
+        # `fastavro` takes a tuple inside an union as `(type name, value)`, then use a list to serialize
+        return list(items) if include_type else items
     elif isinstance(value, enum.Enum):
         return value.value
     elif isinstance(value, base_class):

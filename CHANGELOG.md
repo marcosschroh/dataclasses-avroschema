@@ -1,3 +1,9 @@
+## 0.71.15 (2026-12-29)
+
+### Fix
+
+- serialize tuples inside an optional or union field (#1008)
+
 ## 0.71.14 (2026-12-28)
 
 ### Fix
