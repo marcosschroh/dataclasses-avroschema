@@ -1,3 +1,93 @@
+## 0.71.14 (2026-12-28)
+
+### Fix
+
+- accept python field names when deserializing models with aliases (#1012)
+
+## 0.71.13 (2026-12-28)
+
+### Fix
+
+- keep the array of a list of self references in the schema (#1009)
+
+## 0.71.12 (2026-12-28)
+
+### Fix
+
+- import datetime for the defaults of micros and local timestamps in the model generator (#1010)
+
+## 0.71.11 (2026-12-28)
+
+### Fix
+
+- serialize optional and union records that have a schema_name (#1006)
+
+## 0.71.10 (2026-12-28)
+
+### Fix
+
+- keep microseconds of datetime and time values in to_json (#1004)
+
+## 0.71.9 (2026-12-23)
+
+### Fix
+
+- keep milliseconds of time and timestamp defaults in the model generator (#1003)
+
+## 0.71.8 (2026-12-16)
+
+### Fix
+
+- improve timestamp default precision for timestamp types (#999)
+
+## 0.71.7 (2026-12-16)
+
+### Fix
+
+- python3.14t classifier removed [skip ci] (#1000)
+
+## 0.71.6 (2026-12-16)
+
+### Fix
+
+- do not keep earlier classes when a ModelGenerator is reused (#998)
+
+## 0.71.5 (2026-11-27)
+
+### Fix
+
+- drop support for python3.10 (#994)
+
+## 0.71.4 (2026-11-27)
+
+### Fix
+
+- encode bytes defaults as latin-1 (#993)
+
+## 0.71.3 (2026-11-20)
+
+### Fix
+
+- allow python-dateutil 3.x and 4.x (#992)
+
+## 0.71.2 (2026-10-29)
+
+### Fix
+
+- make concurrent schema generation thread-safe (#985)
+
+## 0.71.1 (2026-10-17)
+
+### Fix
+
+- compare union defaults with dataclasses.MISSING (Python 3.15) (#984)
+
+## 0.71.0 (2026-10-08)
+
+### Feat
+
+- add named_schemas and render_files() for cross-file schema resolution (#973)
+
 ## 0.70.11 (2026-09-30)
 
 ### Fix

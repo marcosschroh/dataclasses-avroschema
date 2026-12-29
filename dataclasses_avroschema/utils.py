@@ -96,7 +96,10 @@ def is_union(a_type: typing.Type) -> bool:
 def is_self_referenced(a_type: typing.Type, parent: typing.Type["ModelProtocol"]) -> bool:
     """
     Given a python type, return True if is self referenced, meaning
-    that is instance of typing.ForwardRef, otherwise False
+    that is instance of typing.ForwardRef, otherwise False.
+
+    Containers and unions of a self reference, for example typing.List["User"],
+    are not a self reference: their items are.
 
     Arguments:
         a_type (typing.Any): python type
@@ -114,7 +117,7 @@ def is_self_referenced(a_type: typing.Type, parent: typing.Type["ModelProtocol"]
     """
     return (
         (
-            isinstance(a_type, typing._GenericAlias)  # type: ignore
+            get_origin(a_type) is type
             and a_type.__args__
             and isinstance(a_type.__args__[0], typing.ForwardRef)
             and a_type.__args__[0].__forward_arg__ == parent.__name__

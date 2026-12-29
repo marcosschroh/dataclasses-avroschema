@@ -197,7 +197,7 @@ class BytesField(ImmutableField):
         return field_utils.BYTES
 
     def default_to_avro(self, item: bytes) -> str:
-        return item.decode()
+        return item.decode("latin-1")
 
     def fake(self) -> bytes:
         return fake.pystr().encode()
@@ -384,7 +384,7 @@ class UnionField(Field):
         default_type = default_field = None
         if self.default is None and self.default_factory is dataclasses.MISSING:
             unions.insert(0, field_utils.NULL)
-        elif type(self.default) is not dataclasses._MISSING_TYPE:
+        elif self.default is not dataclasses.MISSING:
             default_type = type(self.default)
             # Reuse an annotated default branch instead of adding a second,
             # unannotated branch with the same Avro primitive type.
@@ -626,9 +626,9 @@ class SelfReferenceField(Field):
         return dataclasses.MISSING
 
     def fake(self) -> typing.Any:
-        if getattr(self.type, "__args__", None):
-            # It means that self.type is `typing.Type['AType']`, and the argument is a string
-            # then we return None
+        if getattr(self.type, "__args__", None) or isinstance(self.type, typing.ForwardRef):
+            # It means that self.type is `typing.Type['AType']` or `ForwardRef('AType')`,
+            # and the argument is a string then we return None
             return None
         return self.type.fake()
 
@@ -820,12 +820,8 @@ class DatetimeField(ImmutableField):
         Returns the number of milliseconds from the unix epoch,
         1 January 1970 00:00:00.000 UTC for a given datetime
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(milliseconds=1)
 
     def fake(self) -> datetime.datetime:
         return fake.date_time(tzinfo=datetime.timezone.utc)
@@ -851,12 +847,8 @@ class DatetimeMicroField(ImmutableField):
         Returns the number of milliseconds from the unix epoch,
         1 January 1970 00:00:00.000000 UTC for a given datetime
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(microseconds=1)
 
     def fake(self) -> datetime.datetime:
         datetime_object: datetime.datetime = fake.date_time(tzinfo=datetime.timezone.utc)
@@ -884,12 +876,8 @@ class LocalDateTimeField(ImmutableField):
         We remove the timezone information because this logical type represents a timestamp in a local timezone,
         regardless of what specific time zone is considered local.
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(milliseconds=1)
 
     def fake(self) -> datetime.datetime:
         return fake.date_time()
@@ -916,12 +904,8 @@ class LocalDateTimeMicroField(ImmutableField):
         We remove the timezone information because this logical type represents a timestamp in a local timezone,
         regardless of what specific time zone is considered local.
         """
-        if date_time.tzinfo:
-            ts = (date_time - utils.epoch).total_seconds()
-        else:
-            ts = (date_time - utils.epoch_naive).total_seconds()
-
-        return int(ts * 1000000)
+        epoch = utils.epoch if date_time.tzinfo else utils.epoch_naive
+        return (date_time - epoch) // datetime.timedelta(microseconds=1)
 
     def fake(self) -> datetime.datetime:
         datetime_object: datetime.datetime = fake.date_time()
