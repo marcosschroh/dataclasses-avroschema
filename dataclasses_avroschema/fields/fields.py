@@ -323,6 +323,18 @@ class UnionField(Field):
     internal_fields: typing.List[FieldProtocol] = dataclasses.field(default_factory=list)
     elements: typing.Tuple = dataclasses.field(default_factory=tuple)
 
+    def get_default_type(self) -> typing.Any:
+        """
+        Get the element of the union that the default value belongs to. The type of the value is
+        not enough to generate the schema: it does not include the `typing.Annotated` information
+        (`types.DateTimeMicro`, `types.condecimal`, etc)
+        """
+        for element in self.elements:
+            a_type = get_args(element)[0] if utils.is_annotated(element) else element
+            if type(self.default) is (bytes if a_type is types.Fixed else a_type):
+                return element
+        return type(self.default)
+
     def generate_unions_type(self) -> typing.List:
         """
         Generate union.
@@ -346,7 +358,7 @@ class UnionField(Field):
         if self.default is None and self.default_factory is dataclasses.MISSING:
             unions.insert(0, field_utils.NULL)
         elif self.default is not dataclasses.MISSING:
-            default_type = type(self.default)
+            default_type = self.get_default_type()
             default_field = AvroField(
                 name,
                 default_type,
@@ -357,6 +369,10 @@ class UnionField(Field):
             self.internal_fields.append(default_field)
 
         for element in self.elements:
+            if element is default_type:
+                # it is already at the front of the list
+                continue
+
             # create the field and get the avro type
             field = AvroField(name, element, model_metadata=self.model_metadata, parent=self.parent)
             avro_type = field.get_avro_type()

@@ -1,5 +1,6 @@
 import datetime
 import decimal
+import typing
 import uuid
 
 import pydantic
@@ -134,6 +135,9 @@ def test_logical_type_datetime_micros_with_default() -> None:
 
     assert expected == field.to_dict()
     assert expected == field_with_default_factory.to_dict()
+
+    optional_field = AvroField(name, typing.Optional[python_type], default=consts.now)
+    assert optional_field.to_dict() == {**expected, "type": [expected["type"], field_utils.NULL]}
 
 
 def test_logical_type_datetime_with_default() -> None:
@@ -299,6 +303,9 @@ def test_decimal_type():
 
     assert expected == field.to_dict()
     assert expected == field_with_default_factory.to_dict()
+
+    optional_field = AvroField(name, typing.Optional[python_type], default=decimal.Decimal("3.14"))
+    assert optional_field.to_dict() == {**expected, "type": [expected["type"], field_utils.NULL]}
 
     python_type = types.condecimal(max_digits=7, decimal_places=5)
     field = AvroField(name, python_type, default=None)
