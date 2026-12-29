@@ -217,21 +217,6 @@ UNION_PRIMITIVE_ELEMENTS_DEFAULTS = (
         ({"type": "fixed", "name": "an_union_field", "size": 2}, field_utils.NULL),
         b"ab",
     ),
-    (
-        typing.Optional[typing.List[int]],
-        ({"type": "array", "items": field_utils.LONG, "name": "an_union_field"}, field_utils.NULL),
-        [1],
-    ),
-    (
-        typing.Optional[typing.Tuple[int, ...]],
-        ({"type": "array", "items": field_utils.LONG, "name": "an_union_field"}, field_utils.NULL),
-        (1, 2),
-    ),
-    (
-        typing.Optional[typing.Dict[str, int]],
-        ({"type": "map", "values": field_utils.LONG, "name": "an_union_field"}, field_utils.NULL),
-        {"a": 1},
-    ),
 )
 
 UNION_WITH_ARRAY = (

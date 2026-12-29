@@ -225,8 +225,7 @@ class BaseListField(ContainerField):
             self.internal_field = UnionField(
                 self.name,
                 items_type,
-                # the default belongs to the list, not to its items. Only `None` makes the items nullable
-                default=None if self.default is None else dataclasses.MISSING,
+                default=self.default,
                 default_factory=self.default_factory,
                 model_metadata=self.model_metadata,
                 parent=self.parent,
@@ -328,16 +327,11 @@ class UnionField(Field):
         """
         Get the element of the union that the default value belongs to. The type of the value is
         not enough to generate the schema: it does not include the `typing.Annotated` information
-        (`types.DateTimeMicro`, `types.condecimal`, etc) nor the type of the items of a container
+        (`types.DateTimeMicro`, `types.condecimal`, etc)
         """
         for element in self.elements:
             a_type = get_args(element)[0] if utils.is_annotated(element) else element
-            origin = get_origin(a_type)
-
-            if isinstance(self.default, (list, tuple, dict)):
-                if inspect.isclass(origin) and isinstance(self.default, origin):
-                    return element
-            elif type(self.default) is (bytes if a_type is types.Fixed else a_type):
+            if type(self.default) is (bytes if a_type is types.Fixed else a_type):
                 return element
         return type(self.default)
 
@@ -399,7 +393,7 @@ class UnionField(Field):
 
     def validate_default(self, default):
         first_type = self.internal_fields[0]
-        first_type.validate_default(list(default) if isinstance(default, tuple) else default)
+        first_type.validate_default(default)
 
     def fake(self) -> typing.Any:
         # get a random internal field and return a fake value

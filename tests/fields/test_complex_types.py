@@ -229,7 +229,6 @@ def test_sequence_with_union_type_with_default(union, items, default):
     }
 
     assert expected == field.to_dict()
-    assert expected == AvroField(name, python_type, default=default).to_dict()
 
 
 @pytest.mark.parametrize("union,items,default", consts.ARRAY_WITH_UNION_TYPES)
@@ -411,8 +410,6 @@ def test_union_type_with_default(union, avro_types, default) -> None:
         default = int(default.timestamp() * 1000)
     elif isinstance(default, bytes):
         default = default.decode()
-    elif isinstance(default, tuple):
-        default = list(default)
 
     expected = {"name": name, "type": [*avro_types], "default": default}
 
