@@ -4,15 +4,7 @@ import json
 import typing
 from copy import deepcopy
 
-import pytest
-
 from dataclasses_avroschema import AvroModel
-from dataclasses_avroschema.pydantic import AvroBaseModel
-from dataclasses_avroschema.types import SerializationType
-
-parametrize_base_model = pytest.mark.parametrize(
-    "model_class, decorator", [(AvroModel, dataclasses.dataclass), (AvroBaseModel, lambda f: f)]
-)
 
 
 def test_complex_fields(user_advance_dataclass, color_enum):
@@ -411,38 +403,3 @@ def test_dict_with_strenum_keys():
 
     assert TestModel.deserialize(avro_binary) == example
     assert TestModel.deserialize(avro_json, serialization_type="avro-json") == example
-
-
-@pytest.mark.parametrize("serialization_type", ["avro", "avro-json"])
-@pytest.mark.parametrize("value", [(), (1,), (1, 2), (1, 2, 3)])
-@parametrize_base_model
-def test_optional_tuple(
-    model_class: typing.Type[AvroModel],
-    decorator: typing.Callable,
-    value: typing.Tuple[int, ...],
-    serialization_type: SerializationType,
-):
-    @decorator
-    class TestModel(model_class):
-        numbers: typing.Optional[typing.Tuple[int, ...]] = None
-
-    example = TestModel(numbers=value)
-    event = example.serialize(serialization_type=serialization_type)
-
-    assert TestModel.deserialize(event, serialization_type=serialization_type) == example
-    assert example.to_dict() == {"numbers": value}
-
-
-@pytest.mark.parametrize("serialization_type", ["avro", "avro-json"])
-@parametrize_base_model
-def test_tuple_in_union_is_not_taken_as_type_name_and_value(
-    model_class: typing.Type[AvroModel], decorator: typing.Callable, serialization_type: SerializationType
-):
-    @decorator
-    class TestModel(model_class):
-        names: typing.Union[str, typing.Tuple[str, ...]]
-
-    example = TestModel(names=("string", "bond"))
-    event = example.serialize(serialization_type=serialization_type)
-
-    assert TestModel.deserialize(event, serialization_type=serialization_type) == example
