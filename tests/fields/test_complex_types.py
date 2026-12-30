@@ -566,6 +566,7 @@ def test_union_type_with_record_default():
         "User"
 
         first_name: str
+        birthday: typing.Optional[datetime.date] = None
 
     class Car(AvroModel):
         "Car"
@@ -583,7 +584,10 @@ def test_union_type_with_record_default():
                 "name": "User",
                 "type": "record",
                 "doc": "User",
-                "fields": [{"name": "first_name", "type": "string"}],
+                "fields": [
+                    {"name": "first_name", "type": "string"},
+                    {"name": "birthday", "type": ["null", {"type": "int", "logicalType": "date"}], "default": None},
+                ],
             },
             {
                 "name": "Car",
@@ -592,7 +596,7 @@ def test_union_type_with_record_default():
                 "fields": [{"name": "engine_name", "type": "string"}],
             },
         ],
-        "default": {"first_name": "a name"},
+        "default": {"first_name": "a name", "birthday": None},
     }
 
     assert expected == schema["fields"][0]

@@ -388,6 +388,10 @@ class UnionField(Field):
         return self.unions
 
     def default_to_avro(self, default: typing.Any):
+        if default is None and field_utils.NULL in self.unions:
+            # the first type may not be able to convert `None`
+            return None
+
         first_type = self.internal_fields[0]
         return first_type.default_to_avro(default)
 
