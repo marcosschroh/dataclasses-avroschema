@@ -1,3 +1,21 @@
+## 0.71.17 (2026-12-31)
+
+### Fix
+
+- keep None of optional fields in the default of a record (#1015)
+
+## 0.71.16 (2026-12-29)
+
+### Fix
+
+- keep the declared type of the default value in a union (#1007)
+
+## 0.71.15 (2026-12-29)
+
+### Fix
+
+- serialize tuples inside an optional or union field (#1008)
+
 ## 0.71.14 (2026-12-28)
 
 ### Fix

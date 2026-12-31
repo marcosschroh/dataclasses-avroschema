@@ -211,6 +211,12 @@ UNION_PRIMITIVE_ELEMENTS_DEFAULTS = (
         (field_utils.STRING, field_utils.LONG),
         "test",
     ),
+    (typing.Optional[types.Int32], (field_utils.INT, field_utils.NULL), 5),
+    (
+        typing.Optional[types.confixed(size=2)],
+        ({"type": "fixed", "name": "an_union_field", "size": 2}, field_utils.NULL),
+        b"ab",
+    ),
 )
 
 UNION_WITH_ARRAY = (
