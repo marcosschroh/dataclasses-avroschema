@@ -429,7 +429,8 @@ class Cars({templates.ENUM_PYTHON_VERSION}):
 @dataclasses.dataclass
 class User(AvroModel):
     favorite_color: MyFavoriteColor
-    primary_color: MyFavoriteColor
+    primary_color: MyFavoriteColor = MyFavoriteColor.YELLOW
+    optional_color: typing.Optional[MyFavoriteColor] = MyFavoriteColor.BLUE
     superheros: SuperHeros = SuperHeros.BATMAN
     my_cars: typing.Optional[Cars] = None
 '''
@@ -457,6 +458,11 @@ class Address(AvroModel):
 
 
 @dataclasses.dataclass
+class WorkAddress(AvroModel):
+    street: str
+
+
+@dataclasses.dataclass
 class User(AvroModel):
     name: str
     age: int
@@ -464,10 +470,11 @@ class User(AvroModel):
     crazy_union: typing.Union[str, Address]
     address: Address = dataclasses.field(default_factory=lambda: Address(**{'street': 'Main Street', 'street_number': 10}))
     optional_address: typing.Optional[Address] = None
+    work_address: typing.Optional[WorkAddress] = dataclasses.field(default_factory=lambda: WorkAddress(**{'street': 'Main Street'}))
 
     
     class Meta:
-        field_order = ['name', 'age', 'address', 'extra_address', 'crazy_union', 'optional_address']
+        field_order = ['name', 'age', 'address', 'extra_address', 'crazy_union', 'optional_address', 'work_address']
   
 """
     model_generator = ModelGenerator()

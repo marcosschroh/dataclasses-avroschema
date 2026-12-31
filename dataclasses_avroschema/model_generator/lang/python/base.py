@@ -2,6 +2,7 @@ import copy
 import dataclasses
 import json
 import keyword
+import re
 import typing
 from abc import abstractmethod
 from dataclasses import dataclass, field
@@ -115,6 +116,17 @@ class FieldRepresentation:
 
         return default_repr
 
+    def get_reused_type(self) -> typing.Optional[str]:
+        """
+        Returns the name of the class when the avro type is a reference to a type that was already
+        defined, for example `Color`, `my_namespace.Color` or `["Color", "null"]`, otherwise None.
+        In an union the default value belongs to the first type.
+        """
+        name = casefy.pascalcase(self.avro_type.split(".")[-1])
+        if re.match(rf"(typing\.(Optional|Union)\[)?_?{re.escape(name)}\b", self.type_hint):
+            return name
+        return None
+
     def get_field_default(self) -> str:
         """
         Returns the default value according to the field type
@@ -158,8 +170,9 @@ class FieldRepresentation:
                     field_type = self.avro_type.split(".")[-1]
 
                     if field_type == field_utils.RECORD:
-                        # Then it is a record defined by the first time with a default value
-                        field_type = self.type_hint
+                        # Then it is a record defined by the first time with a default value.
+                        # The hint of the child is used because the one of the field might be optional
+                        field_type = self.children[0].type_hint if self.children else self.type_hint
 
                     # `field_type` is rendered in callable position, so the schema's own
                     # record name has to be a name and not an expression.
@@ -177,10 +190,10 @@ class FieldRepresentation:
             default_repr = template_func(python_type)
         elif self.avro_type == field_utils.NULL:
             default_repr = "None"
-        elif self.avro_type == self.type_hint:
+        elif custom_type := self.get_reused_type():
             # this is when a Custom type is been reused which is probably an Enum
             member = validate_name(self.default, location="enum default")
-            default_repr = f"{casefy.pascalcase(self.type_hint)}.{casefy.uppercase(member)}"
+            default_repr = f"{custom_type}.{casefy.uppercase(member)}"
         else:
             default_repr = str(self.default)
 
