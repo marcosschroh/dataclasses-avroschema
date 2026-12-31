@@ -119,12 +119,19 @@ class ModelGenerator:
         schema: JsonDict,
         model_type: typing.Optional[str] = None,
         include_original_schema: bool = False,
+        decorator_params: typing.Optional[typing.Mapping[str, bool]] = None,
     ) -> str:
         """
-        Render the module with the classes generated from the schema
+        Render the module with the classes generated from the schema.
+
+        For dataclass models, `decorator_params` specifies boolean options for
+        the generated `@dataclasses.dataclass` decorator.
         """
         return self.render_module(
-            schemas=[schema], model_type=model_type, include_original_schema=include_original_schema
+            schemas=[schema],
+            model_type=model_type,
+            include_original_schema=include_original_schema,
+            decorator_params=decorator_params,
         )
 
     def render_module(
@@ -134,12 +141,15 @@ class ModelGenerator:
         model_type: typing.Optional[str] = None,
         include_original_schema: bool = False,
         named_schemas: typing.Optional[typing.Dict[str, typing.Any]] = None,
+        decorator_params: typing.Optional[typing.Mapping[str, bool]] = None,
     ) -> str:
         """
         Render the module with the classes generated from the schemas
 
         Share the mutable `named_schemas` registry across calls to resolve
-        references to types defined in other schemas.
+        references to types defined in other schemas. Dataclass decorator
+        options apply to new records in this call; use the same options across
+        calls when sharing a registry if you want uniform decorators.
         """
 
         self.validate_schema(schemas=schemas, named_schemas=named_schemas)
@@ -153,6 +163,11 @@ class ModelGenerator:
 
         generator_name = model_type or self.base_class
         model_generator = self.model_type_mapper[generator_name]
+
+        if isinstance(model_generator, DataclassModelGenerator):
+            model_generator.set_decorator_params(decorator_params)
+        elif decorator_params:
+            raise ValueError("decorator_params is only supported for the dataclass model type")
 
         # This needs to be properly implemented and has to be a parameter in the `render`
         model_generator.include_original_schema = include_original_schema
@@ -174,6 +189,7 @@ class ModelGenerator:
         model_type: typing.Optional[str] = None,
         base_class: str = BaseClassEnum.AVRO_MODEL.value,
         include_original_schema: bool = False,
+        decorator_params: typing.Optional[typing.Mapping[str, bool]] = None,
     ) -> str:
         """
         Load one or more `.avsc` files and render them as python classes
@@ -181,7 +197,8 @@ class ModelGenerator:
         All files share a single named schemas registry, so a schema can reference a
         type defined in another file. Files are processed in the given order and names
         are registered as they are encountered, so dependencies must come first. Files
-        are read with `json.loads` and must be strict json.
+        are read with `json.loads` and must be strict json. `decorator_params`
+        is forwarded to `render_module` for dataclass generation.
         """
         schemas = [json.loads(Path(p).read_text()) for p in paths]
         mg = cls(base_class=base_class, include_original_schema=include_original_schema)
@@ -189,4 +206,5 @@ class ModelGenerator:
             schemas=schemas,
             model_type=model_type,
             include_original_schema=include_original_schema,
+            decorator_params=decorator_params,
         )

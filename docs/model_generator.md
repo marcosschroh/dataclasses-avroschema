@@ -97,6 +97,32 @@ class Address(AvroModel):
 
 Generating a single module from multiple schemas is useful for example to group schemas that belong to the same namespace.
 
+## Dataclass decorator options
+
+Pass `decorator_params` to customize the generated `@dataclasses.dataclass`
+decorator without modifying the schema:
+
+```python
+from dataclasses_avroschema import ModelGenerator, ModelType
+
+schema = {"type": "record", "name": "Item", "fields": [{"name": "label", "type": "string"}]}
+code = ModelGenerator().render(
+    schema=schema,
+    model_type=ModelType.DATACLASS.value,
+    decorator_params={"frozen": True, "kw_only": True},
+)
+assert "@dataclasses.dataclass(frozen=True, kw_only=True)" in code
+```
+
+`render_module` and `render_files` accept the same argument. The options apply
+only to generated dataclass records, including nested records, not enums or
+Pydantic models. Omit the argument to keep the original decorator. Use boolean
+options supported by the Python standard-library dataclass decorator on your
+version of Python; the standard decorator's restrictions on option combinations
+still apply when importing the generated module. When reusing a named-schema
+registry across calls, use the same options if all generated records should
+share the same decorator settings.
+
 ## LogicalTypes
 
 ### Custom LogicalTypes
