@@ -1,3 +1,9 @@
+## 0.71.17 (2026-12-31)
+
+### Fix
+
+- keep None of optional fields in the default of a record (#1015)
+
 ## 0.71.16 (2026-12-29)
 
 ### Fix
