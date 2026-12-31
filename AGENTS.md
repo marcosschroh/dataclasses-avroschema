@@ -23,6 +23,8 @@ You are an expert technical writer for this project
 - Install project dependencies with `poetry install --all-extras`
 - Only add extra tests when needed. If a schema generation or serialization/deserialization bug is fixed modify the existing tests to cover the use case
 - When adding a new feature, make sure that the documentation reflects it
+- Make sure that mypy typing is properly added to new code
+- Sort imports and code formatting using ruff
 
 ## Testing instructions
 

@@ -48,7 +48,11 @@ from dataclasses_avroschema.pydantic import AvroBaseModel
         (IPvAnyNetwork, "2001:db8::/32"),
     ],
 )
-def test_string_type_round_trip(serialization_type: str, field_type: type, raw_value: str) -> None:
+def test_string_type_round_trip(
+    serialization_type: typing.Literal["avro", "avro-json"],
+    field_type: type,
+    raw_value: str,
+) -> None:
     class Model(AvroBaseModel):
         value: field_type  # type: ignore[valid-type]
 
@@ -62,14 +66,14 @@ def test_string_type_round_trip(serialization_type: str, field_type: type, raw_v
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_file_path_round_trip(serialization_type: str, tmp_path) -> None:
+def test_file_path_round_trip(serialization_type: typing.Literal["avro", "avro-json"], tmp_path) -> None:
     sample = tmp_path / "sample.txt"
     sample.write_text("x")
 
     class Model(AvroBaseModel):
         value: FilePath
 
-    model = Model(value=str(sample))
+    model = Model(value=sample)
 
     assert isinstance(model.asdict()["value"], str)
     assert model.validate_avro() is True
@@ -79,11 +83,11 @@ def test_file_path_round_trip(serialization_type: str, tmp_path) -> None:
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_directory_path_round_trip(serialization_type: str, tmp_path) -> None:
+def test_directory_path_round_trip(serialization_type: typing.Literal["avro", "avro-json"], tmp_path) -> None:
     class Model(AvroBaseModel):
         value: DirectoryPath
 
-    model = Model(value=str(tmp_path))
+    model = Model(value=tmp_path)
 
     assert isinstance(model.asdict()["value"], str)
     assert model.validate_avro() is True
@@ -101,7 +105,9 @@ def test_directory_path_round_trip(serialization_type: str, tmp_path) -> None:
         (NameEmail, "Fred Blogs <fred.blogs@example.com>"),
     ],
 )
-def test_string_types_inside_list(serialization_type: str, field_type: type, raw_value: str) -> None:
+def test_string_types_inside_list(
+    serialization_type: typing.Literal["avro", "avro-json"], field_type: type, raw_value: str
+) -> None:
     class Model(AvroBaseModel):
         values: typing.List[field_type]  # type: ignore[valid-type]
 
@@ -122,7 +128,9 @@ def test_string_types_inside_list(serialization_type: str, field_type: type, raw
         (NameEmail, "Fred Blogs <fred.blogs@example.com>"),
     ],
 )
-def test_string_types_inside_dict(serialization_type: str, field_type: type, raw_value: str) -> None:
+def test_string_types_inside_dict(
+    serialization_type: typing.Literal["avro", "avro-json"], field_type: type, raw_value: str
+) -> None:
     class Model(AvroBaseModel):
         values: typing.Dict[str, field_type]  # type: ignore[valid-type]
 
@@ -135,11 +143,11 @@ def test_string_types_inside_dict(serialization_type: str, field_type: type, raw
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_string_types_inside_tuple(serialization_type: str) -> None:
+def test_string_types_inside_tuple(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Model(AvroBaseModel):
         values: typing.Tuple[AnyUrl, AnyUrl]
 
-    raw = "https://example.com/a"
+    raw = AnyUrl("https://example.com/a")
     model = Model(values=(raw, raw))
 
     assert all(isinstance(item, str) for item in model.asdict()["values"])
@@ -157,7 +165,9 @@ def test_string_types_inside_tuple(serialization_type: str) -> None:
         (NameEmail, "Fred Blogs <fred.blogs@example.com>"),
     ],
 )
-def test_string_types_optional(serialization_type: str, field_type: type, raw_value: str) -> None:
+def test_string_types_optional(
+    serialization_type: typing.Literal["avro", "avro-json"], field_type: type, raw_value: str
+) -> None:
     class Model(AvroBaseModel):
         value: typing.Optional[field_type] = None  # type: ignore[valid-type]
 
@@ -174,11 +184,11 @@ def test_string_types_optional(serialization_type: str, field_type: type, raw_va
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_string_type_in_union(serialization_type: str) -> None:
+def test_string_type_in_union(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Model(AvroBaseModel):
         value: typing.Union[AnyUrl, int]
 
-    model = Model(value="https://example.com/a")
+    model = Model(value=AnyUrl("https://example.com/a"))
 
     assert isinstance(model.asdict()["value"], str)
 
@@ -191,7 +201,7 @@ def test_string_type_in_union(serialization_type: str) -> None:
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_string_type_inside_nested_model(serialization_type: str) -> None:
+def test_string_type_inside_nested_model(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Inner(AvroBaseModel):
         url: AnyUrl
 
@@ -199,7 +209,7 @@ def test_string_type_inside_nested_model(serialization_type: str) -> None:
         inner: Inner
         inners: typing.List[Inner]
 
-    model = Outer(inner={"url": "https://example.com/a"}, inners=[{"url": "https://example.com/b"}])
+    model = Outer(inner=Inner(url=AnyUrl("https://example.com/a")), inners=[Inner(url=AnyUrl("https://example.com/b"))])
 
     assert isinstance(model.asdict()["inner"]["url"], str)
     assert isinstance(model.asdict()["inners"][0]["url"], str)
@@ -209,14 +219,14 @@ def test_string_type_inside_nested_model(serialization_type: str) -> None:
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_file_path_inside_list(serialization_type: str, tmp_path) -> None:
+def test_file_path_inside_list(serialization_type: typing.Literal["avro", "avro-json"], tmp_path) -> None:
     sample = tmp_path / "sample.txt"
     sample.write_text("x")
 
     class Model(AvroBaseModel):
         values: typing.List[FilePath]
 
-    model = Model(values=[str(sample)])
+    model = Model(values=[sample])
 
     assert isinstance(model.asdict()["values"][0], str)
 
@@ -225,12 +235,12 @@ def test_file_path_inside_list(serialization_type: str, tmp_path) -> None:
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_json_encoders_win_over_string_conversion(serialization_type: str) -> None:
+def test_json_encoders_win_over_string_conversion(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Model(AvroBaseModel):
         model_config = {"json_encoders": {AnyUrl: lambda url: "custom-encoded"}}
         value: AnyUrl
 
-    model = Model(value="https://example.com/a")
+    model = Model(value=AnyUrl("https://example.com/a"))
 
     assert model.asdict()["value"] == "custom-encoded"
 
@@ -239,13 +249,13 @@ def test_json_encoders_win_over_string_conversion(serialization_type: str) -> No
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_json_encoders_win_inside_containers(serialization_type: str) -> None:
+def test_json_encoders_win_inside_containers(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Model(AvroBaseModel):
         model_config = {"json_encoders": {PostgresDsn: lambda dsn: f"postgres://{dsn.hosts()[0]['host']}"}}
         values: typing.List[PostgresDsn]
         by_name: typing.Dict[str, PostgresDsn]
 
-    dsn = "postgres://user:hidden@db.example.com:5432/app"
+    dsn = PostgresDsn("postgres://user:hidden@db.example.com:5432/app")
     model = Model(values=[dsn], by_name={"main": dsn})
 
     assert model.asdict() == {
@@ -258,13 +268,13 @@ def test_json_encoders_win_inside_containers(serialization_type: str) -> None:
 
 
 @pytest.mark.parametrize("serialization_type", [AVRO, AVRO_JSON])
-def test_json_encoder_of_parent_class(serialization_type: str) -> None:
+def test_json_encoder_of_parent_class(serialization_type: typing.Literal["avro", "avro-json"]) -> None:
     class Model(AvroBaseModel):
         model_config = {"json_encoders": {AnyUrl: lambda url: f"https://{url.host}"}}
         value: HttpUrl
         values: typing.List[HttpUrl]
 
-    url = "https://user:hidden@example.com/a"
+    url = HttpUrl("https://user:hidden@example.com/a")
     model = Model(value=url, values=[url])
 
     assert model.asdict() == {"value": "https://example.com", "values": ["https://example.com"]}
