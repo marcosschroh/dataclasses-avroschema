@@ -1,9 +1,10 @@
 import dataclasses
+import math
 import typing
 
 import pytest
 
-from dataclasses_avroschema import AvroField
+from dataclasses_avroschema import AvroField, types
 from dataclasses_avroschema.fields import field_utils, mapper
 
 from . import consts
@@ -45,6 +46,22 @@ def test_primitive_types_with_default_value(primitive_type, default):
         "type": field.avro_type,
         "default": default,
     } == field.to_dict()
+
+
+@pytest.mark.parametrize("primitive_type", [float, types.Float32])
+@pytest.mark.parametrize("default", [float("nan"), float("inf"), float("-inf")])
+def test_float_types_with_non_finite_default_value(primitive_type, default):
+    name = "a_field"
+    field = AvroField(name, primitive_type, default=default)
+    field_with_default_factory = AvroField(name, primitive_type, default_factory=lambda: default)
+
+    for result in (field.to_dict(), field_with_default_factory.to_dict()):
+        assert result["name"] == name
+        assert result["type"] == field.avro_type
+        if math.isnan(default):
+            assert math.isnan(result["default"])
+        else:
+            assert result["default"] == default
 
 
 @pytest.mark.parametrize("primitive_type,default", consts.PRIMITIVE_TYPES_AND_DEFAULTS)

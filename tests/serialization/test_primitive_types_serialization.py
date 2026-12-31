@@ -215,3 +215,59 @@ def test_float32_primitive_type():
     assert user.deserialize(avro_json, serialization_type="avro-json") == user
 
     assert user.to_dict() == empty_data
+
+
+def test_non_finite_float_serialization():
+    @dataclasses.dataclass
+    class Floats(AvroModel):
+        a_nan: float
+        an_inf: float
+        a_neg_inf: float
+        a_float32_nan: types.Float32
+        a_float32_inf: types.Float32
+        a_float32_neg_inf: types.Float32
+        a_finite: float = 1.5
+
+    user = Floats(
+        a_nan=float("nan"),
+        an_inf=float("inf"),
+        a_neg_inf=float("-inf"),
+        a_float32_nan=float("nan"),
+        a_float32_inf=float("inf"),
+        a_float32_neg_inf=float("-inf"),
+    )
+
+    expected_data = {
+        "an_inf": float("inf"),
+        "a_neg_inf": float("-inf"),
+        "a_float32_inf": float("inf"),
+        "a_float32_neg_inf": float("-inf"),
+        "a_finite": 1.5,
+    }
+
+    avro_binary = user.serialize()
+    avro_json = user.serialize(serialization_type="avro-json")
+
+    for serialization_type, payload in (("avro", avro_binary), ("avro-json", avro_json)):
+        assert isinstance(Floats.deserialize(payload, serialization_type=serialization_type), Floats)
+
+        result = Floats.deserialize(payload, serialization_type=serialization_type, create_instance=False)
+        assert math.isnan(result.pop("a_nan"))
+        assert math.isnan(result.pop("a_float32_nan"))
+        assert result == expected_data
+
+
+def test_non_finite_float_defaults_serialization():
+    @dataclasses.dataclass
+    class Floats(AvroModel):
+        a_nan: float = float("nan")
+        an_inf: float = float("inf")
+        a_neg_inf: float = float("-inf")
+
+    avro_binary = Floats().serialize()
+    avro_json = Floats().serialize(serialization_type="avro-json")
+
+    for serialization_type, payload in (("avro", avro_binary), ("avro-json", avro_json)):
+        result = Floats.deserialize(payload, serialization_type=serialization_type, create_instance=False)
+        assert math.isnan(result.pop("a_nan"))
+        assert result == {"an_inf": float("inf"), "a_neg_inf": float("-inf")}

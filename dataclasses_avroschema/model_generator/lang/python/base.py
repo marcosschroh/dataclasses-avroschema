@@ -2,6 +2,7 @@ import copy
 import dataclasses
 import json
 import keyword
+import math
 import typing
 from abc import abstractmethod
 from dataclasses import dataclass, field
@@ -24,6 +25,22 @@ from .validations import (
     validate_fullname,
     validate_name,
 )
+
+
+def non_finite_float(value: typing.Any) -> typing.Optional[str]:
+    """
+    Returns "nan", "inf" or "-inf" when the default is a non finite float, either the
+    float itself or its string form (case insensitive), like the "NaN", "Infinity" and
+    "-Infinity" used by the Avro JSON encoding
+    """
+    if isinstance(value, str):
+        try:
+            value = float(value)
+        except ValueError:
+            return None
+    if isinstance(value, float) and not math.isfinite(value):
+        return repr(value)
+    return None
 
 
 @dataclasses.dataclass
@@ -181,6 +198,9 @@ class FieldRepresentation:
             # this is when a Custom type is been reused which is probably an Enum
             member = validate_name(self.default, location="enum default")
             default_repr = f"{casefy.pascalcase(self.type_hint)}.{casefy.uppercase(member)}"
+        elif self.avro_type in (field_utils.FLOAT, field_utils.DOUBLE) and non_finite_float(self.default) is not None:
+            # `nan` and `inf` are not names in the generated module
+            default_repr = f'float("{non_finite_float(self.default)}")'
         else:
             default_repr = str(self.default)
 
