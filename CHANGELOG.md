@@ -1,3 +1,9 @@
+## 0.71.18 (2026-12-31)
+
+### Fix
+
+- convert the pydantic string types to str before serialization (#1014)
+
 ## 0.71.17 (2026-12-31)
 
 ### Fix
