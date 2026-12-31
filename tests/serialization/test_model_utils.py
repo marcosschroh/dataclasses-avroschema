@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import pytest
 
 from dataclasses_avroschema import AvroModel, main
+from dataclasses_avroschema.utils import get_items_type
 from tests.serialization.test_serialization import CLASSES_DATA_BINARY
 
 
@@ -20,6 +21,14 @@ def test_to_dict_to_json(klass, data, avro_binary, avro_json, instance_json, pyt
     assert instance.to_json() == json.dumps(instance_json)
     assert instance == klass.parse_obj(data)
     assert instance == klass.parse_obj(json.loads(json.dumps(instance_json)))
+
+
+def test_get_items_type_for_annotated_optional_array():
+    item_type = typing.Union[int, str]
+    annotation = typing.Annotated[typing.Optional[typing.List[item_type]], "items"]
+
+    assert get_items_type(annotation, (list,)) == item_type
+    assert get_items_type(annotation, (dict,)) is None
 
 
 def test_dacite_config():
