@@ -25,7 +25,6 @@ import enum
 from dataclasses_avroschema import AvroModel
 
 
-
 class FavoriteColor(enum.Enum):
     BLUE = "BLUE"
     YELLOW = "YELLOW"
@@ -35,6 +34,7 @@ class FavoriteColor(enum.Enum):
 @dataclass
 class UserModel(AvroModel):
     "An User"
+
     name: str
     age: int
     favorite_colors: FavoriteColor = FavoriteColor.BLUE

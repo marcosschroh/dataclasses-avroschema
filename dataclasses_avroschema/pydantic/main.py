@@ -36,20 +36,6 @@ PYDANTIC_STRING_VALUE_TYPES = (
 )
 
 
-def _convert_pydantic_string_values(value: Any, encoders: Dict[Any, Any]) -> Any:
-    if isinstance(value, dict):
-        return {key: _convert_pydantic_string_values(item, encoders) for key, item in value.items()}
-    if isinstance(value, list):
-        return [_convert_pydantic_string_values(item, encoders) for item in value]
-    if isinstance(value, tuple):
-        return tuple(_convert_pydantic_string_values(item, encoders) for item in value)
-    if isinstance(value, PYDANTIC_STRING_VALUE_TYPES):
-        # pydantic also uses an encoder that is registered for a parent class
-        encode_method = next((encoders[cls] for cls in type(value).__mro__ if cls in encoders), str)
-        return encode_method(value)
-    return value
-
-
 class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
     # Deserialized payloads use the python field names, so models that declare a
     # pydantic field alias must also accept those names when validating.
@@ -58,6 +44,19 @@ class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
     @classmethod
     def json_schema(cls: Type["AvroBaseModel"], *args: Any, **kwargs: Any) -> str:
         return json.dumps(cls.model_json_schema(*args, **kwargs))
+
+    def _convert_pydantic_string_values(self, value: Any, encoders: Dict[Any, Any]) -> Any:
+        if isinstance(value, dict):
+            return {key: self._convert_pydantic_string_values(item, encoders) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self._convert_pydantic_string_values(item, encoders) for item in value]
+        if isinstance(value, tuple):
+            return tuple(self._convert_pydantic_string_values(item, encoders) for item in value)
+        if isinstance(value, PYDANTIC_STRING_VALUE_TYPES):
+            # pydantic also uses an encoder that is registered for a parent class
+            encode_method = next((encoders[cls] for cls in type(value).__mro__ if cls in encoders), str)
+            return encode_method(value)
+        return value
 
     def _standardize_type(self) -> Dict[str, Any]:
         """
@@ -74,7 +73,7 @@ class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
                 encode_method = encoders[v_type]
                 data[k] = encode_method(v)
             else:
-                data[k] = _convert_pydantic_string_values(v, encoders)
+                data[k] = self._convert_pydantic_string_values(v, encoders)
         return data
 
     def asdict(self) -> JsonDict:
