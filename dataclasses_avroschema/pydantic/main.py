@@ -1,4 +1,6 @@
+import ipaddress
 import json
+import pathlib
 from typing import Any, Dict, Type
 
 from fastavro.validation import validate
@@ -10,9 +12,42 @@ from dataclasses_avroschema.utils import standardize_custom_type
 from .parser import PydanticParser
 
 try:
-    from pydantic import BaseModel, ConfigDict  # pragma: no cover
+    from pydantic import AnyUrl, BaseModel, ConfigDict, MongoDsn, NameEmail, PostgresDsn  # pragma: no cover
 except ImportError as ex:  # pragma: no cover
     raise Exception("pydantic must be installed in order to use AvroBaseModel") from ex  # pragma: no cover
+
+
+# The pydantic types that the field mapper represents as an avro string, but whose values
+# are objects: the url types, the multi host DSNs, NameEmail, paths and the ipaddress types.
+# fastavro only accepts str for a string field, so they are converted before serialization.
+# SecretStr is not converted on purpose: its string form is the masked value, never the secret.
+PYDANTIC_STRING_VALUE_TYPES = (
+    AnyUrl,
+    PostgresDsn,
+    MongoDsn,
+    NameEmail,
+    pathlib.PurePath,
+    ipaddress.IPv4Address,
+    ipaddress.IPv6Address,
+    ipaddress.IPv4Interface,
+    ipaddress.IPv6Interface,
+    ipaddress.IPv4Network,
+    ipaddress.IPv6Network,
+)
+
+
+def _convert_pydantic_string_values(value: Any, encoders: Dict[Any, Any]) -> Any:
+    if isinstance(value, dict):
+        return {key: _convert_pydantic_string_values(item, encoders) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_convert_pydantic_string_values(item, encoders) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_convert_pydantic_string_values(item, encoders) for item in value)
+    if isinstance(value, PYDANTIC_STRING_VALUE_TYPES):
+        # pydantic also uses an encoder that is registered for a parent class
+        encode_method = next((encoders[cls] for cls in type(value).__mro__ if cls in encoders), str)
+        return encode_method(value)
+    return value
 
 
 class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
@@ -38,6 +73,8 @@ class AvroBaseModel(BaseModel, AvroModel):  # type: ignore
             if v_type in encoders:
                 encode_method = encoders[v_type]
                 data[k] = encode_method(v)
+            else:
+                data[k] = _convert_pydantic_string_values(v, encoders)
         return data
 
     def asdict(self) -> JsonDict:
