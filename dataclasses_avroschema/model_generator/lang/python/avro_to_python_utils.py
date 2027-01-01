@@ -1,6 +1,7 @@
 import datetime
 import typing
 
+from dataclasses_avroschema import utils
 from dataclasses_avroschema.fields import field_utils
 
 from . import templates
@@ -44,15 +45,11 @@ LOGICAL_TYPES_TO_PYTHON = {
     field_utils.TIME_MILLIS: lambda value: (datetime.datetime.min + datetime.timedelta(milliseconds=value)).time(),
     field_utils.TIME_MICROS: lambda value: (datetime.datetime.min + datetime.timedelta(microseconds=value)).time(),
     field_utils.TIMESTAMP_MILLIS: lambda value: datetime.datetime.fromtimestamp(value / 1000, tz=datetime.timezone.utc),
-    field_utils.TIMESTAMP_MICROS: lambda value: datetime.datetime.fromtimestamp(
-        value / 1000000, tz=datetime.timezone.utc
-    ),
+    field_utils.TIMESTAMP_MICROS: lambda value: utils.epoch + datetime.timedelta(microseconds=value),
     field_utils.LOCAL_TIMESTAMP_MILLIS: lambda value: datetime.datetime.fromtimestamp(
         value / 1000, tz=datetime.timezone.utc
     ),
-    field_utils.LOCAL_TIMESTAMP_MICROS: lambda value: datetime.datetime.fromtimestamp(
-        value / 1000000, tz=datetime.timezone.utc
-    ),
+    field_utils.LOCAL_TIMESTAMP_MICROS: lambda value: utils.epoch + datetime.timedelta(microseconds=value),
     field_utils.TIMEDELTA: lambda value: datetime.timedelta(seconds=value),
 }
 

@@ -1103,3 +1103,25 @@ class Event(AvroModel):
     model_generator = ModelGenerator()
     result = model_generator.render(schema=schema)
     assert result.strip() == expected_result.strip()
+
+
+def test_timestamp_micros_defaults_at_end_of_year_9999() -> None:
+    schema = {
+        "type": "record",
+        "name": "Validity",
+        "fields": [
+            {
+                "name": "expires",
+                "type": {"type": "long", "logicalType": "timestamp-micros"},
+                "default": 253402300799999999,
+            },
+            {
+                "name": "local_expires",
+                "type": {"type": "long", "logicalType": "local-timestamp-micros"},
+                "default": 253402300799999999,
+            },
+        ],
+    }
+    result = ModelGenerator().render(schema=schema)
+    assert "datetime.datetime(9999, 12, 31, 23, 59, 59, 999999, tzinfo=datetime.timezone.utc)" in result
+    assert "datetime.datetime(9999, 12, 31, 23, 59, 59, 999999, tzinfo=None)" in result
